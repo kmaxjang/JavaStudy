@@ -39,7 +39,7 @@ public class BoardGame {
       display(null);
       return;
     }
-    
+
     piece = bd.getPiece(p);
     if (piece != null && piece.getTeam() == Team.CHO) {
       display(piece);
@@ -91,70 +91,68 @@ public class BoardGame {
   boolean timer_turn = true;
   int count = 0;
   int count2 = 0;
-    Timer timer = new Timer();
-    TimerTask tt = new TimerTask(){
-      
-      public void run(){
-        System.out.println("5분됐닄1�7"+ timer_turn +" "+count+" "+ count2);
-      //  timer_turn =(timer_turn)? false: true;
-        if(timer_turn){
-          count++;
-        }else{
-          count2++;
+  Timer timer = new Timer();
+  TimerTask tt =
+      new TimerTask() {
+
+        public void run() {
+          System.out.println("5분됐닄1�7" + timer_turn + " " + count + " " + count2);
+          //  timer_turn =(timer_turn)? false: true;
+          if (timer_turn) {
+            count++;
+          } else {
+            count2++;
+          }
+          //   this.cancel();
         }
-     //   this.cancel();
-      }
-    };
-    
-    public void timerStart(){
+      };
+
+  public void timerStart() {
     System.out.println("탄1�7이머 작동");
-    timer.schedule(tt,0,1000);
-     
-  System.out.println(timer.purge());
-    while(count < 30){
-      
-    }
+    timer.schedule(tt, 0, 1000);
+
+    System.out.println(timer.purge());
+    while (count < 30) {}
+
     timer.cancel();
-//    timer.schedule(tt,1000*20);
+    //    timer.schedule(tt,1000*20);
     System.out.println("시스템종룄1�7");
-    
-    }
-    
+  }
+
   public static void main(String[] arg) {
 
     BoardGame bg = new BoardGame();
-    Point pp = new Point(0,6);
+    Point pp = Point.in(0, 6);
 
     bg.play(pp);
-    pp.set(1,6);
+    pp.set(1, 6);
     bg.play(pp);
 
-    pp.set(0,3);
+    pp.set(0, 3);
     bg.play(pp);
-    pp.set(1,3);
+    pp.set(1, 3);
     bg.play(pp);
 
-    pp.set(0,9);
+    pp.set(0, 9);
     bg.play(pp);
-    pp.set(0,0);
+    pp.set(0, 0);
     bg.play(pp);
-    
-    pp.set(1,2);
-    bg.play(pp);
-    pp.set(1,6);
-    bg.play(pp);
-    
-    pp.set(0,3);
-    bg.play(pp);
-    pp.set(1,3);
-    bg.play(pp);  
-    
-    pp.set(0,0);
-    bg.play(pp);
-    pp.set(0,1);
-    bg.play(pp);
-    
 
- // bg.timerStart();
+    pp.set(1, 2);
+    bg.play(pp);
+    pp.set(1, 6);
+    bg.play(pp);
+
+    pp.set(0, 3);
+    bg.play(pp);
+    pp.set(1, 3);
+    bg.play(pp);
+
+    pp.set(0, 0);
+    bg.play(pp);
+    pp.set(0, 1);
+    bg.play(pp);
+
+    // bg.timerStart();
   }
 }

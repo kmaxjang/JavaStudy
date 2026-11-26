@@ -12,7 +12,7 @@ public interface Piece {
 
     public final int CODE;
 
-    private Team(int code) {
+    private Group(int code) {
       CODE = code;
     }
 
@@ -63,9 +63,7 @@ public interface Piece {
     }
   }
 
-  public Group group(); // 초 한
+  public Group group();
   
-  public Type type(); // 장기말 왕 차 포 마 상 쫄(병) 사
-  public Point getPosition(); // 현재위치
-
+  public Type type();
 }

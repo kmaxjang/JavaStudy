@@ -42,8 +42,7 @@ public class Displays {
 		if (moves != null) {
 			while (moves.hasNext()) {
 				Point mp = moves.next();
-				mark_check[mp.x][mp.y] = true;
-				System.out.println("x" + mp.x + " y" + mp.y);
+				mark_check[mp.X][mp.Y] = true;
 			}
 		}
 		screen();
@@ -55,7 +54,7 @@ public class Displays {
 		while (list.hasNext()) {
 			PieceSet piece = list.next();
 			Point point = piece.getPosition();
-			board[point.x][point.y] = piece;
+			board[point.X][point.Y] = piece;
 		}
 		screen();
 	}

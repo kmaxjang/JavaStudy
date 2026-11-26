@@ -59,8 +59,8 @@ public class Displays {
       case 11:
         return "🦁";
       case 17:
-        return "🐅";
-      case 16:
+        return "🐅";(((99)))
+      case 16
         return "🦌";
       case 15:
         return "🐴";
@@ -89,8 +89,8 @@ public class Displays {
   }
 
   public void setPiece(Point p, int piece) {
-    int x = p.x;
-    int y = p.y;
+    int x = p.X;
+    int y = p.Y;
     board[x][y] = piece;
   }
 
@@ -116,7 +116,7 @@ public class Displays {
       Iterator<Point> moves = exboard.movable(piece);
       while (moves.hasNext()) {
         Point mp = moves.next();
-        mark_check[mp.x][mp.y] = true;
+        mark_check[mp.X][mp.Y] = true;
       }
     }
   }

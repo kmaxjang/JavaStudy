@@ -21,7 +21,6 @@ public class GameRule {
 	{ 1700000, 1612120, 1330300, 1141410, 1350500, 1672720, 1780800, 1203030, 1223230, 1243430, 1263630, 1283830,
 	2709090, 2617170, 2339390, 2148480, 2359590, 2677770, 2789890, 2206060, 2226260, 2246460, 2266660, 2286860 };
 	
-    private Point temp_point = new Point(0, 0);
     
     public GameRule() {
 	board = new Board();
@@ -74,7 +73,7 @@ public class GameRule {
 	return piece.infoCommand();
     }
     
-    public boolean isCheckmate(){
+    public boolean isCheckmate(){''
 	// 차 포
 	
 	// 마

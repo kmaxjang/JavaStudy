@@ -7,7 +7,7 @@ import com.game.janggi.ex.util.Point;
 public class PieceSet implements Piece {
 
   private final int[] pieceinfo;
-  private Point now_point = new Point(0, 0);
+  private Point now_point = Point.in(0, 0);
 
   public PieceSet(int piece) {
       int[] tmp2 = new int[7];

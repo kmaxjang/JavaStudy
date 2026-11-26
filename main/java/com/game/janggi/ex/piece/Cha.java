@@ -2,7 +2,7 @@ package com.game.janggi.ex.piece;
 
 import java.util.Iterator;
 
-import com.game.janggi.ex.ex1.Board;
+import com.game.janggi.ex.interfacemod.Board;
 import com.game.janggi.ex.interfacemod.Piece;
 import com.game.janggi.ex.interfacemod.PieceMove;
 import com.game.janggi.ex.util.Move;

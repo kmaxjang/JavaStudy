@@ -12,14 +12,14 @@ public class Point {
     }
   }
 
-  public final int x;
-  public final int y;
-  public final int code;
+  public final int X;
+  public final int Y;
+  public final int CODE;
 
   private Point(int code) {
-    x = code / 10;
-    y = code % 10;
-    this.code = code;
+    X = code / 10;
+    Y = code % 10;
+    CODE = code;
   }
 
   public static Point in(int code) {
@@ -31,15 +31,15 @@ public class Point {
   }
 
   public int x() {
-    return x;
+    return X;
   }
 
   public int y() {
-    return y;
+    return Y;
   }
 
   public int code() {
-    return code;
+    return CODE;
   }
 
   public boolean equals(Point p) {
@@ -47,10 +47,10 @@ public class Point {
   }
 
   public boolean equals(int x, int y) {
-    return (this.x == x && this.y == y);
+    return (X == x && Y == y);
   }
 
   public String toString() {
-    return String.format("%d%d", x, y);
+    return String.format("%d%d", X, Y);
   }
 }
