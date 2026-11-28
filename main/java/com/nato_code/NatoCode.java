@@ -11,8 +11,10 @@ public final class NatoCode {
 	    this.number = point;
 	}
     }
+    
+    private Symbol defaultSymbol = Symbol.Alphabet;
 
-    private static String[][] code_map = { //
+    private static final String[][] code_map = { //
 	    { "A", "ALPHA", "알파", ".-" }, //
 	    { "B", "BRAVO", "브라보", "-..." }, //
 	    { "C", "CHARLIE", "찰리", "-.-." }, //
@@ -51,11 +53,11 @@ public final class NatoCode {
 	    { "0", "ZERO", "제로", "-----" }//
     };
 
-    public NatoCode() {
+    private NatoCode() {
 
     }
 
-    public String codeChange(String code, Symbol search, Symbol change) {
+    public static String codeChange(String code, Symbol search, Symbol change) {
 	for (int number = 0; number < code_map.length; number++) {
 	    if (code_map[number][search.number].equals(code)) {
 		return code_map[number][change.number];
@@ -64,7 +66,7 @@ public final class NatoCode {
 	return null;
     }
 
-    public String get(String code, Symbol symbol) {
+    public static String get(String code, Symbol symbol) {
 	for (int number = 0; number < code_map.length; number++) {
 	    for (int search = 0; search != code_map[0].length; search++) {		
 		if (code_map[number][search].equals(code)) {
@@ -75,7 +77,7 @@ public final class NatoCode {
 	return null;
     }
 
-    public String compiler(String code, Symbol symbol) {
+    public static String compiler(String code, Symbol symbol) {
 	StringBuffer sb = new StringBuffer();
 	char[] c = code.toCharArray();
 	for (int a = 0; a < c.length; a++) {
@@ -134,17 +136,16 @@ public final class NatoCode {
 
     public static void main(String[] args) {
 	screen();
-	NatoCode mc = new NatoCode();
 	String code = "M";
-	System.out.println(mc.get(code, Symbol.Alphabet));
-	System.out.println(mc.get(code, Symbol.Word));
-	System.out.println(mc.get(code, Symbol.Korea));
-	System.out.println(mc.get(code, Symbol.Morse));
+	System.out.println(NatoCode.get(code, Symbol.Alphabet));
+	System.out.println(NatoCode.get(code, Symbol.Word));
+	System.out.println(NatoCode.get(code, Symbol.Korea));
+	System.out.println(NatoCode.get(code, Symbol.Morse));
 
-	System.out.println(mc.compiler("JANGHYOCHEON123", Symbol.Alphabet));
-	System.out.println(mc.compiler("JANGHYOCHEON123", Symbol.Word));
-	System.out.println(mc.compiler("JANGHYOCHEON123", Symbol.Korea));
-	System.out.println(mc.compiler("JANGHYOCHEON123", Symbol.Morse));
+	System.out.println(NatoCode.compiler("JANGHYOCHEON123", Symbol.Alphabet));
+	System.out.println(NatoCode.compiler("JANGHYOCHEON123", Symbol.Word));
+	System.out.println(NatoCode.compiler("JANGHYOCHEON123", Symbol.Korea));
+	System.out.println(NatoCode.compiler("JANGHYOCHEON123", Symbol.Morse));
 	
 
     }

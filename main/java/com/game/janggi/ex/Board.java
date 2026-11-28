@@ -1,14 +1,14 @@
 package com.game.janggi.ex;
 
+import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.util.Point;
+import java.util.Hashtable;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import com.game.janggi.ex.util.Point;
-
 public class Board {
   // 장기말 목록
-  private ArrayList<Piece> piece_list = new ArrayList<Piece>();
-  private ArrayList<Piece> orderlist = new ArrayList<Piece>();
+  private Hashtable<Point, Piece> piecelist = new Hashtable<>();
   // 한 궁좌표
   public final Point[] castleup = {
     Point.in(3, 0),
@@ -37,18 +37,11 @@ public class Board {
   public Board() {}
 
   public Piece getPiece(int x, int y) {
-    tmp = Point.in(x, y);
-    return index(tmp);
+    return piecelist.get(Point.in(x, y));
   }
 
   public Piece getPiece(Point p) {
-    return index(p);
-  }
-
-  private void setPiece(Piece piece) {
-    if (piece != null) {
-      piece_list.add(piece);
-    }
+    return piecelist.get(p);
   }
 
   public boolean setMove(Piece piece, Point move) {
@@ -56,11 +49,6 @@ public class Board {
   }
 
   public Iterator<Piece> getPieceList() {
-    return piece_list.iterator();
-  }
-
-  private Piece index(Point point) {
-
     return null;
   }
 

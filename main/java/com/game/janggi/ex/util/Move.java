@@ -22,6 +22,15 @@ public enum Move {
     movex = x;
     movey = y;
   }
+  
+  public static Point go(Point p, Move.. move){
+    Point mp = p;
+    for(Move ms: move){
+      mp = ms.go(mp);
+      if(mp == null) return null;
+    }
+    return mp;
+  }
 
   public Point go(Point p) {
     return isScope(p) ? Point.in(p.x + movex, p.y + movey) : null;
@@ -34,6 +43,6 @@ public enum Move {
   }
 
   private boolean scope(int x, int y) {
-    return x > -1 && x < 11 && y > -1 && y < 10;
+    return x > -1 && x < 9 && y > -1 && y < 10;
   }
 }

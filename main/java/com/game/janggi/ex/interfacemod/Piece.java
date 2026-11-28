@@ -1,7 +1,5 @@
 package com.game.janggi.ex.interfacemod;
 
-import com.game.janggi.ex.util.Point;
-
 // 장기말 정의 인터페이스
 
 public interface Piece {
@@ -10,10 +8,10 @@ public interface Piece {
     CHO(1), //
     HAN(2);
 
-    public final int CODE;
+    public final int code;
 
     private Group(int code) {
-      CODE = code;
+      this.code = code;
     }
 
     public static Group get(int code) {
@@ -36,10 +34,10 @@ public interface Piece {
     POO(6), //
     CHA(7);
 
-    public final int CODE;
+    public final int code;
 
     private Type(int code) {
-      CODE = code;
+      this.code = code;
     }
 
     public static Type get(int code) {
@@ -64,6 +62,8 @@ public interface Piece {
   }
 
   public Group group();
-  
+
   public Type type();
+
+  public int code();
 }

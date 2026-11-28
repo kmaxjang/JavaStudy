@@ -1,5 +1,6 @@
 package com.game.janggi.ex.ex1;
 
+import com.game.janggi.ex.interfacemod.Board;
 import com.game.janggi.ex.interfacemod.Piece;
 import com.game.janggi.ex.util.Point;
 
@@ -23,7 +24,6 @@ public class GameRule {
 	
     
     public GameRule() {
-	board = new Board();
     }
     
     public void setDefaultPieceSet(){

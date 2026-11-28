@@ -1,12 +1,12 @@
 package com.game.janggi.ex;
 
+import com.game.janggi.ex.interfacemod.Board;
+import com.game.janggi.ex.interfacemod.Piece.Group;
+import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.util.Point;
 import java.util.Iterator;
 import java.util.Timer;
 import java.util.TimerTask;
-
-import com.game.janggi.ex.interfacemod.Piece;
-import com.game.janggi.ex.interfacemod.Piece.Team;
-import com.game.janggi.ex.util.Point;
 
 public class BoardGame {
 
@@ -42,7 +42,7 @@ public class BoardGame {
     }
     
     piece = bd.getPiece(p);
-    if (piece != null && piece.getTeamName() == Team.CHO) {
+    if (piece != null && piece.group() == Group.CHO) {
       display(piece);
       choice = true;
     }
@@ -65,11 +65,10 @@ public class BoardGame {
 
   public void marker() {
     Piece piece;
-    Iterator<Piece> i = bd.getPieceList();
+    Iterator<Point> i = bd.getPiecePointList();
     while (i.hasNext()) {
-      piece = i.next();
-      Point p= piece.getPosition();
-      board[p.x][p.y] = piece.Type().CODE;
+      Point p= i.next();
+      board[p.x][p.y] = bd.getPiece(p).code;
     }
   }
 

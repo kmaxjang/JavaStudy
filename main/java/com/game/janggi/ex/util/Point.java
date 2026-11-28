@@ -1,6 +1,6 @@
 package com.game.janggi.ex.util;
 
-// 좌표
+// 고정좌표
 
 public class Point {
 
@@ -12,14 +12,14 @@ public class Point {
     }
   }
 
-  public final int X;
-  public final int Y;
-  public final int CODE;
+  public final int x;
+  public final int y;
+  public final int code;
 
   private Point(int code) {
-    X = code / 10;
-    Y = code % 10;
-    CODE = code;
+    x = code / 10;
+    y = code % 10;
+    this.code = code;
   }
 
   public static Point in(int code) {
@@ -31,15 +31,15 @@ public class Point {
   }
 
   public int x() {
-    return X;
+    return x;
   }
 
   public int y() {
-    return Y;
+    return y;
   }
 
   public int code() {
-    return CODE;
+    return code;
   }
 
   public boolean equals(Point p) {
@@ -47,10 +47,10 @@ public class Point {
   }
 
   public boolean equals(int x, int y) {
-    return (X == x && Y == y);
+    return (this.x == x && this.y == y);
   }
 
   public String toString() {
-    return String.format("%d%d", X, Y);
+    return String.format("%d%d", x, y);
   }
 }

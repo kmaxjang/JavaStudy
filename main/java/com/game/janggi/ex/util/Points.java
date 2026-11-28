@@ -1,13 +1,14 @@
 package com.game.janggi.ex.util;
 
 import java.util.Iterator;
+import com.game.janggi.ex.util.Point;
 
 // 좌표들 기역
 public class Points {
 
-  private Point[] points; // 좌표들
+  private final int[] code; // 좌표코드
   private int limet = 0; // 현재용량
-  // 	private int capacity; // 최대용량 고정 mine 5 max 21
+  // 최대용량 고정 mine 5 max 21
 
   public Points(int capacity) {
     if (capacity < 5) {
@@ -15,7 +16,7 @@ public class Points {
     } else if (capacity > 21) {
       capacity = 21;
     }
-    points = new Point[capacity];
+    code = new int[capacity];
   }
 
   public int limet() {
@@ -23,16 +24,14 @@ public class Points {
   }
 
   public boolean add(Point p) {
-    return add(p.getX(), p.getY());
+    if (p == null) return false;
+    code[limet] = p.code;
+    limet++;
+    return true;
   }
 
   public boolean add(int x, int y) {
-    if (limet < points.length) {
-      points[limet].set(x, y);
-      limet++;
-      return true;
-    }
-    return false;
+    return add(Point.in(x, y));
   }
 
   public Iterator<Point> getMovable() {
@@ -45,7 +44,7 @@ public class Points {
 
       public Point next() {
         count--;
-        return points[count];
+        return Point.in(code[count]);
       }
     };
   }

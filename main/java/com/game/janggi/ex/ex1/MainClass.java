@@ -12,8 +12,7 @@ public class MainClass {
 
 	public static void main(String[] args) {
 		msg("Janggi king");
-		Point point = new Point();
-		point.set("09");
+		Point point = Point.in(0,9);
 		msg(point.toString());
 
 		PieceBuild pb = new PieceBuild();
