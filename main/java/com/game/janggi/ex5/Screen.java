@@ -1,9 +1,8 @@
 package com.game.janggi.ex5;
 
+import com.game.janggi.ex.util.Point;
 import java.util.HashMap;
 import java.util.Iterator;
-
-import com.game.janggi.ex2.tool.Point;
 
 public class Screen {
 

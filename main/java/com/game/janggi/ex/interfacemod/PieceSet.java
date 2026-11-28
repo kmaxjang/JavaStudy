@@ -13,14 +13,18 @@ public interface PieceSet extends Piece {
   public enum PieceCode {
     GROUP(0), //
     TYPE(1), //
-    POINT(2); //
+    NOWPOINT(2),
+    OLDPOINT(3),
+    TAKEPIECE(4); //
 
-    public final int CODE;
+    public final int code;
 
     private PieceCode(int code) {
-      this.CODE = code;
+      this.code = code;
     }
   };
+  
+  public Point getNowPosition(); // 현위치
 
   public Point getOldPosition(); // 전위치
 

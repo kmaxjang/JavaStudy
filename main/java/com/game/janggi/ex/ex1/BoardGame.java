@@ -1,4 +1,4 @@
-package com.game.janggi.ex.ex1;
+{}package com.game.janggi.ex.ex1;
 
 import java.util.Iterator;
 import java.util.Timer;

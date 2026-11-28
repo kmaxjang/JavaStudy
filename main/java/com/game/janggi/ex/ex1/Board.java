@@ -1,11 +1,10 @@
 package com.game.janggi.ex.ex1;
 
-import com.game.janggi.ex.interfacemod.Board;
 import com.game.janggi.ex.interfacemod.Piece;
-import com.game.janggi.ex.interfacemod.Type;
+import com.game.janggi.ex.interfacemod.Piece.Type.*;
 import com.game.janggi.ex.util.Point;
 
-public class Board implements Board {
+public class Board{
   // 한 궁좌표
   // 초 궁좌표 y=+7
   public final Point[] castle = {
@@ -33,7 +32,7 @@ public class Board implements Board {
     
     private int[] plan ={ 1010, 1020, 1060,1070};
     
-    private SagPlan(Type.. type){
+    private SagPlan(Type... type){
     int i=0;
       for(Type ms: type){
         plan[i] += ms.code*100;

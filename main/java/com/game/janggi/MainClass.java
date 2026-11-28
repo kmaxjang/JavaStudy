@@ -1,11 +1,10 @@
 package com.game.janggi;
 
-import java.util.Set;
-
-import com.game.janggi.ex2.tool.Point;
-import com.game.janggi.ex2.tool.Way;
+import com.game.janggi.ex.util.Move;
+import com.game.janggi.ex.util.Point;
 import com.game.janggi.ex5.Room;
 import com.game.janggi.ex5.Screen;
+import java.util.Set;
 
 public final class MainClass {
 
@@ -20,21 +19,20 @@ public final class MainClass {
   public static void main(String[] args) {
 
     msg("자바연습 시작");
-    Point p = new Point(1, 1);
-    Way.set(p);
-    Way.RIGHT.move();
-    msg(Way.DOWN.move().toString());
-    Way.LEFTDOWN.move();
-    msg(Way.UP.toString());
+    Point p = Point.in(1, 1);
+    Point mp;
+    mp = Move.RIGHT.go(p);
+    msg(Move.DOWN.go(mp).toString());
+   mp = Move.LEFTDOWN.go(mp);
+    msg(Move.UP.go(mp).toString());
     msg(p.toString());
 
     msg("마");
-    Way.set(p);
-    Way.UP.move();
-    Way.RIGHTUP.move();
-    Way.LEFT.move();
-    Way.UP.move(Way.UP, Way.DOWN, Way.DOWN, Way.LEFT);
-    msg(Way.UP.toString());
+    mp = Move.UP.go(p);
+    mp = Move.RIGHTUP.go(mp);
+    mp = Move.LEFT.go(mp);
+    mp = Move.go(Move.UP, Move.DOWN, Move.DOWN, Move.LEFT);
+    msg(mp.toString());
 
 int min, max;
 int row,column;
@@ -54,22 +52,6 @@ int row,column;
     msg("+- " + result(10, -10));
     msg("-+ " + result(-10, 10));
     msg("-- " + result(-10, -10));
-
-    Point point = new Point();
-    
-    Room room = new Room(null, null);
-    Set<Integer> keyset = room.piece_path.keySet();    
-    
-    Screen screen = new Screen();
-    screen.background();
-    
-    for(Integer key: keyset) {
-    	msg("Key :"+key);
-    	msg("Velue :"+room.piece_path.get(key));    	
-    	point.set(key/8, key%8);
-    	screen.asmble(point.get(),room.piece_path.get(key));
-    }    
-    
     msg("종료");
   }
 }

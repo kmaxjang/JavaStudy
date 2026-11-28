@@ -23,7 +23,7 @@ public enum Move {
     movey = y;
   }
   
-  public static Point go(Point p, Move.. move){
+  public static Point go(Point p, Move... move){
     Point mp = p;
     for(Move ms: move){
       mp = ms.go(mp);
