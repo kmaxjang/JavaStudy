@@ -15,13 +15,26 @@ import com.game.janggi.ex.util.Point;
  */
 
 public class GameRule {
+
       
     private Board board;
     // 장기말 기본정보
     private int[] defaultpieceset =
 	{ 1700000, 1612120, 1330300, 1141410, 1350500, 1672720, 1780800, 1203030, 1223230, 1243430, 1263630, 1283830,
 	2709090, 2617170, 2339390, 2148480, 2359590, 2677770, 2789890, 2206060, 2226260, 2246460, 2266660, 2286860 };
-	
+	public enum PieceCode {
+    GROUP(0), //
+    TYPE(1), //
+    NOWPOINT(2),
+    OLDPOINT(3),
+    TAKEPIECE(4); //
+
+    public final int code;
+
+    private PieceCode(int code) {
+      this.code = code;
+    }
+  };
     
     public GameRule() {
     }

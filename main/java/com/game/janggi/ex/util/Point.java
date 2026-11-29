@@ -41,6 +41,10 @@ public class Point {
   public int code() {
     return code;
   }
+  
+  public int hashcode(){
+    return code;
+  }
 
   public boolean equals(Point p) {
     return this == p;

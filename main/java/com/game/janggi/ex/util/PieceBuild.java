@@ -1,7 +1,7 @@
 package com.game.janggi.ex.util;
 
-import com.game.janggi.ex.interfacemod.PieceSet.Group;
-import com.game.janggi.ex.interfacemod.PieceSet.Type;
+import com.game.janggi.ex.interfacemod.Piece.Group;
+import com.game.janggi.ex.interfacemod.Piece.Type;
 import com.game.janggi.ex.util.Point;
 
 public class PieceBuild {
@@ -20,6 +20,20 @@ public class PieceBuild {
     int k = Integer.parseInt(piece.substring(6));
     take = (k == 0)? null:Type.get(piece.substring(6));
   }
+  
+  public enum PieceCode {
+    GROUP(0), //
+    TYPE(1), //
+    NOWPOINT(2),
+    OLDPOINT(3),
+    TAKEPIECE(4); //
+
+    public final int code;
+
+    private PieceCode(int code) {
+      this.code = code;
+    }
+  };
 
   public Group group() {
     return group;
@@ -29,7 +43,7 @@ public class PieceBuild {
     return type;
   }
 
-  public Point position() {
+  public Point nowPosition() {
     return now;
   }
 

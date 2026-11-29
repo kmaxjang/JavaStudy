@@ -22,12 +22,12 @@ public enum Move {
     movex = x;
     movey = y;
   }
-  
-  public static Point go(Point p, Move... move){
+
+  public static Point go(Point p, Move... move) {
     Point mp = p;
-    for(Move ms: move){
+    for (Move ms : move) {
       mp = ms.go(mp);
-      if(mp == null) return null;
+      if (mp == null) return null;
     }
     return mp;
   }
@@ -39,10 +39,10 @@ public enum Move {
   // p에서 move 만큼 이동후 범위판단
   public boolean isScope(Point p) {
     if (p == null) return false;
-    return scope(p.x + movex, p.y + movey);
+    return scope(p.x + movex, -1, 9) && scope(p.y + movey, -1, 10);
   }
 
-  private boolean scope(int x, int y) {
-    return x > -1 && x < 9 && y > -1 && y < 10;
+  public static boolean isScope(int p, int min, int max) {
+    return p > min && p < max;
   }
 }

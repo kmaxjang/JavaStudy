@@ -10,10 +10,12 @@ public abstract class AbstractPiece implements Piece {
 
   public final Group group;
   public final Type type;
+  public final int code;
 
   public Piece(Group group, Type type) {
     this.group = group;
     this.type = type;
+    code = group.code*10+type.code;
   }
 
   @Override
@@ -27,18 +29,12 @@ public abstract class AbstractPiece implements Piece {
   }
 
   @Override
-  public abstract Point getPosition();
-
-  public boolean equals(Group group) {
-    return this.group == group;
+  public int code(){
+    return code;
   }
 
-  public boolean equals(Type type) {
-    return this.type == type;
-  }
-
-  public boolean equals(Point position) {
-    return getPosition() == position;
+  public boolean equals(Piece piece) {
+    return this.group == piece.group();
   }
 
   public String toString() {

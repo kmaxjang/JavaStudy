@@ -3,7 +3,10 @@ package com.nato_code;
 public final class NatoCode {
 
     public static enum Symbol {
-	Alphabet(0), Word(1), Korea(2), Morse(3);
+	Alphabet(0), //숫자 문자
+	  Word(1),// 영문
+	  Korea(2),// 한글
+	  Morse(3);// 모스부호
 
 	public final int number;
 
@@ -88,7 +91,6 @@ public final class NatoCode {
     }
 
     private static int code(int count, int line, char[] code) {
-//		System.out.println("count" + count + " = code[" + line + "]" + code[line]);
 
 	switch (code[line]) {
 	case ' ':

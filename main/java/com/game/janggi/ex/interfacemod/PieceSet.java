@@ -10,19 +10,6 @@ import com.game.janggi.ex.util.Point;
 // 왕졸사상마포차
 
 public interface PieceSet extends Piece {
-  public enum PieceCode {
-    GROUP(0), //
-    TYPE(1), //
-    NOWPOINT(2),
-    OLDPOINT(3),
-    TAKEPIECE(4); //
-
-    public final int code;
-
-    private PieceCode(int code) {
-      this.code = code;
-    }
-  };
   
   public Point getNowPosition(); // 현위치
 
