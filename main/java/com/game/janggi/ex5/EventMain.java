@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-import com.game.janggi.ex2.tool.Point;
+import com.game.janggi.ex.util.Point;
 
 public class EventMain {
 
@@ -51,8 +51,8 @@ public class EventMain {
     msg("cell size " + cell);
     msg("row point " + (mousex - min));
     msg("out " + putx);
-    
-    Screen screen= new Screen();
+
+    Screen screen = new Screen();
     screen.background();
     screen.updata();
   }

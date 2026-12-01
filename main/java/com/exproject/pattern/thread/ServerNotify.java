@@ -1,6 +1,6 @@
 package com.exproject.pattern.thread;
 
-import com.game.janggi.ex.interfacemod.Event;
+import com.game.janggi.ex.mod.Event;
 
 public interface ServerNotify {
 

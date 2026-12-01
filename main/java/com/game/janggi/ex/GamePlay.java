@@ -2,8 +2,7 @@ package com.game.janggi.ex;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import com.game.janggi.ex.interfacemod.Play;
+import com.game.janggi.ex.mod.Play;
 
 public class GamePlay {
 

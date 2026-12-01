@@ -1,6 +1,6 @@
-package com.exproject.grapic;
+package com.grapic;
 
-import com.exproject.grapic.*;
+import com.grapic.*;
 
 public class ExProject {
 

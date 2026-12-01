@@ -3,9 +3,9 @@ package com.game.janggi.ex.piece;
 import java.util.Iterator;
 
 import com.game.janggi.ex.Board;
-import com.game.janggi.ex.interfacemod.Piece;
-import com.game.janggi.ex.interfacemod.PieceMove;
-import com.game.janggi.ex.interfacemod.Piece.Team;
+import com.game.janggi.ex.mod.Piece;
+import com.game.janggi.ex.mod.PieceMove;
+import com.game.janggi.ex.mod.Piece.Team;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
 import com.game.janggi.ex.util.Points;

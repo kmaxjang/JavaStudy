@@ -1,8 +1,7 @@
 package com.exproject.pattern.composite;
 
 import java.util.Iterator;
-
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 
 public class Displays {

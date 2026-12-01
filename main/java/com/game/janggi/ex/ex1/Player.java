@@ -2,9 +2,8 @@ package com.game.janggi.ex.ex1;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import com.game.janggi.ex.interfacemod.Play;
-import com.game.janggi.ex.interfacemod.TimeRequester;
+import com.game.janggi.ex.mod.Play;
+import com.game.janggi.ex.mod.TimeRequester;
 
 public class Player implements TimeRequester {
 

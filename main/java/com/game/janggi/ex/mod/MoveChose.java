@@ -1,4 +1,4 @@
-package com.game.janggi.ex.interfacemod;
+package com.game.janggi.ex.mod;
 
 import com.game.janggi.ex.util.Point;
 

@@ -1,6 +1,6 @@
 package com.game.janggi.ex;
 
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 
 /* 장기번호

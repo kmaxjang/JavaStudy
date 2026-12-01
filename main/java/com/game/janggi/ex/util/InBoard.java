@@ -1,8 +1,8 @@
 package com.game.janggi.ex.util;
 
 import com.game.janggi.ex.Board;
-import com.game.janggi.ex.interfacemod.PieceSet.Team;
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Piece;
+import com.game.janggi.ex.mod.PieceSet.Team;
 
 
 public class InBoard {

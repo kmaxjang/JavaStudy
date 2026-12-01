@@ -2,8 +2,7 @@ package com.game.janggi.ex.ex1;
 
 import java.util.ArrayList;
 import java.util.List;
-
-import com.game.janggi.ex.interfacemod.Play;
+import com.game.janggi.ex.mod.Play;
 
 public class GamePlay {
 
@@ -12,7 +11,7 @@ public class GamePlay {
   private List<String> now_path = new ArrayList<String>(); // 현재배치
 
   private boolean turn = false; // turn == team
-  private Board board = new Board();
+  private DefaultBoard board = new DefaultBoard();
 
   public GamePlay(Player player1, Player player2) {
     playerlist.add(player1);

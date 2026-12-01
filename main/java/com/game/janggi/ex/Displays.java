@@ -1,8 +1,7 @@
 package com.game.janggi.ex;
 
 import java.util.Iterator;
-
-import com.game.janggi.ex.interfacemod.PieceSet;
+import com.game.janggi.ex.mod.PieceSet;
 import com.game.janggi.ex.util.Point;
 
 public class Displays {

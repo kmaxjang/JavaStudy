@@ -2,30 +2,29 @@ package com.game.janggi.ex5;
 
 import java.util.Iterator;
 
-import com.game.janggi.ex2.tool.Point;
-import com.game.janggi.ex5.Group;
+import com.game.janggi.ex.util.Point;
 
 public abstract class Piece {
 
-protected final Group group;
-protected final PieceName name;
-private final int code;
+  protected final Group group;
+  protected final PieceName name;
+  private final int code;
 
-public Piece(Group group, PieceName name){
-  this.group = group;
-  this.name = name;
-  this.code = group.getCode()+name.getCode();
-}
+  public Piece(Group group, PieceName name) {
+    this.group = group;
+    this.name = name;
+    this.code = group.getCode() + name.getCode();
+  }
 
-  public Group getGroup(){
+  public Group getGroup() {
     return group;
   }
 
-  public PieceName getName(){
+  public PieceName getName() {
     return name;
   }
-  
-  public int getCode(){
+
+  public int getCode() {
     return code;
   }
 

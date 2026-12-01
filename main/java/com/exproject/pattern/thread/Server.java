@@ -2,7 +2,7 @@ package com.exproject.pattern.thread;
 
 import com.exproject.pattern.thread.PlayCommand;
 import com.exproject.pattern.thread.ServerNotify;
-import com.game.janggi.ex.interfacemod.Event;
+import com.game.janggi.ex.mod.Event;
 import com.game.janggi.ex.util.Point;
 
 import java.util.ArrayList;

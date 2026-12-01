@@ -1,4 +1,4 @@
-package com.exproject.exclass;
+package com.exclass;
 
 public class ChildB extends Parnt{
 

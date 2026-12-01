@@ -1,8 +1,8 @@
 package com.game.janggi.ex;
 
-import com.game.janggi.ex.interfacemod.Board;
-import com.game.janggi.ex.interfacemod.Piece.Group;
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Board;
+import com.game.janggi.ex.mod.Piece;
+import com.game.janggi.ex.mod.Piece.Group;
 import com.game.janggi.ex.util.Point;
 import java.util.Iterator;
 import java.util.Timer;

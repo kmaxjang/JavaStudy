@@ -1,6 +1,6 @@
 package com.game.janggi.ex.piece;
 
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 
 // 장기말 기본정의 Piece인터페이스 구현

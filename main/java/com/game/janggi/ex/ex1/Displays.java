@@ -1,7 +1,7 @@
 package com.game.janggi.ex.ex1;
 
 import java.util.Iterator;
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 
 //★Playername1 
@@ -137,7 +137,7 @@ public class Displays {
 
     public static void main(String[] args) {
 	Displays ds = new Displays();
-	Board exboard = new Board();
+	DefaultBoard exboard = new DefaultBoard();
 
 	ds.displaysUpdata(exboard.getPieceList());
 	ds.screen();

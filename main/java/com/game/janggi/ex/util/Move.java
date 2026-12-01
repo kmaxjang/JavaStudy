@@ -1,7 +1,5 @@
 package com.game.janggi.ex.util;
 
-import com.game.janggi.ex.util.Point;
-
 // 이동좌표 계산
 public enum Move {
   UP(0, -1), //
@@ -27,7 +25,8 @@ public enum Move {
     Point mp = p;
     for (Move ms : move) {
       mp = ms.go(mp);
-      if (mp == null) return null;
+      if (mp == null)
+        return null;
     }
     return mp;
   }
@@ -38,8 +37,9 @@ public enum Move {
 
   // p에서 move 만큼 이동후 범위판단
   public boolean isScope(Point p) {
-    if (p == null) return false;
-    return scope(p.x + movex, -1, 9) && scope(p.y + movey, -1, 10);
+    if (p == null)
+      return false;
+    return isScope(p.x + movex, -1, 9) && isScope(p.y + movey, -1, 10);
   }
 
   public static boolean isScope(int p, int min, int max) {

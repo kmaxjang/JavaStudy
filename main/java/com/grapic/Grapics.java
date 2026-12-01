@@ -1,7 +1,7 @@
-package com.exproject.grapic;
+package com.grapic;
 
-import com.exproject.grapic.Default;
-import com.exproject.grapic.Grapics;
+import com.grapic.Default;
+import com.grapic.Grapics;
 // 그래픽 드라이브 반환
 public abstract class Grapics {
 

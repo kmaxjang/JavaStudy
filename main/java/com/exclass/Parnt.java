@@ -1,4 +1,4 @@
-package com.exproject.exclass;
+package com.exclass;
 
 public abstract class Parnt {
 

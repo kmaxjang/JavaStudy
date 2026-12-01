@@ -1,7 +1,7 @@
 package com.game.janggi.ex.util;
 
-import com.game.janggi.ex.interfacemod.Piece.Group;
-import com.game.janggi.ex.interfacemod.Piece.Type;
+import com.game.janggi.ex.mod.Piece.Group;
+import com.game.janggi.ex.mod.Piece.Type;
 import com.game.janggi.ex.util.Point;
 
 public class PieceBuild {

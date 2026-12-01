@@ -1,4 +1,4 @@
-package com.game.janggi.ex.interfacemod;
+package com.game.janggi.ex.mod;
 
 // 장기말 정의 인터페이스
 

@@ -3,7 +3,7 @@ package com.game.janggi.ex.piece;
 import java.util.ArrayList;
 
 import com.game.janggi.ex.Board;
-import com.game.janggi.ex.interfacemod.Piece;
+import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 import com.game.janggi.ex.util.Points;
 

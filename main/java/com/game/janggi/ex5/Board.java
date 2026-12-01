@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 
-import com.game.janggi.ex2.tool.Point;
+import com.game.janggi.ex.util.Point;
 
 public class Board {
 

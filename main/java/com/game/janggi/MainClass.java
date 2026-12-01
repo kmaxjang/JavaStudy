@@ -2,9 +2,6 @@ package com.game.janggi;
 
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
-import com.game.janggi.ex5.Room;
-import com.game.janggi.ex5.Screen;
-import java.util.Set;
 
 public final class MainClass {
 
@@ -23,7 +20,7 @@ public final class MainClass {
     Point mp;
     mp = Move.RIGHT.go(p);
     msg(Move.DOWN.go(mp).toString());
-   mp = Move.LEFTDOWN.go(mp);
+    mp = Move.LEFTDOWN.go(mp);
     msg(Move.UP.go(mp).toString());
     msg(p.toString());
 
@@ -31,14 +28,12 @@ public final class MainClass {
     mp = Move.UP.go(p);
     mp = Move.RIGHTUP.go(mp);
     mp = Move.LEFT.go(mp);
-    mp = Move.go(Move.UP, Move.DOWN, Move.DOWN, Move.LEFT);
+    mp = Move.go(mp, Move.UP, Move.DOWN, Move.DOWN, Move.LEFT);
     msg(mp.toString());
 
-int min, max;
-int row,column;
-// min = max - row
-// max = min + row
-// row = max
+    // min = max - row
+    // max = min + row
+    // row = max
     int up, down;
     int input = 49, result = 0;
     up = input / 10;
@@ -55,12 +50,3 @@ int row,column;
     msg("종료");
   }
 }
-/*
-speed 1
-
-시간
-거리
-프레임 60
-fps
-
-*/
