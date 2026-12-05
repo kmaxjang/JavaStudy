@@ -1,6 +1,6 @@
 package com.game.janggi.ex;
 
-import com.game.janggi.ex.mod.Piece;
+import com.game.janggi.Piece;
 import com.game.janggi.ex.util.Point;
 import java.util.Hashtable;
 import java.util.ArrayList;
@@ -49,10 +49,23 @@ public class Board {
   }
 
   public Iterator<Piece> getPieceList() {
-    return null;
+    return piecelist.keySet().iterator();
   }
 
   public Iterator<Point> movable(Piece piece) {
     return null; // pm.moveable(this);
   }
 }
+
+/*
+자리 정보
+
+Point Point(불변)
+piece null Piece(현재 장기말)
+move null Piece waycode...(이동 통로)
+
+waycode 
+
+
+
+*/

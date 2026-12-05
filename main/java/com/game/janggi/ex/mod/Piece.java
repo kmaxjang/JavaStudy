@@ -31,7 +31,7 @@ public interface Piece {
     SA(3), //
     SAG(4), //
     MA(5), //
-    POO(6), //
+    POOO(6), //
     CHA(7);
 
     public final int code;
