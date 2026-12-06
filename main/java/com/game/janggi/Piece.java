@@ -20,7 +20,7 @@ public enum Piece {
   ChoSa(Cho, Sa),
   ChoByeong(Cho, Jol);
 
-  private Piece[] piecelist = Piece.Values();
+  private static Piece[] piecelist = Piece.Values();
   public final Group group;
   public final Type type;
   public final int code;
@@ -28,7 +28,7 @@ public enum Piece {
   private Piece(Group group, Type type) {
     this.group = group;
     this.type = type;
-    this.code = group.code * 10 + type.code;
+    this.code = group.code + type.code;
   }
 
   public static Piece fromCode(int code) {
