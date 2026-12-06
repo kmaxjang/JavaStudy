@@ -1,26 +1,26 @@
 package com.game.janggi;
 
-import static com.game.janggi.Piece.*;
+import static com.game.janggi.Group.*;
 import static com.game.janggi.Type.*;
 
 public enum Piece {
-  HanKing(Han, King),
-  HanCha(Han, Cha),
-  HanPo(Han, Po),
-  HanMa(Han, Ma),
-  HanSang(Han, Sang),
-  HanSa(Han, Sa),
-  HanJol(Han, Jol),
+  HanKing(Han, King), //
+  HanCha(Han, Cha), //
+  HanPo(Han, Po), //
+  HanMa(Han, Ma), //
+  HanSang(Han, Sang), //
+  HanSa(Han, Sa), //
+  HanJol(Han, Jol), //
   //
-  ChoKing(Cho, King),
-  ChoCha(Cho, Cha),
-  ChoPo(Cho, Po),
-  ChoMa(Cho, Ma),
-  ChoSang(Cho, Sang),
-  ChoSa(Cho, Sa),
+  ChoKing(Cho, King), //
+  ChoCha(Cho, Cha), //
+  ChoPo(Cho, Po), //
+  ChoMa(Cho, Ma), //
+  ChoSang(Cho, Sang), //
+  ChoSa(Cho, Sa), //
   ChoByeong(Cho, Jol);
 
-  private Piece[] piecelist = Piece.Values();
+  private static final Piece[] piecelist = Piece.values();
   public final Group group;
   public final Type type;
   public final int code;
@@ -45,6 +45,6 @@ public enum Piece {
   }
 
   public boolean isPo() {
-    return this.type == Type.Poo;
+    return this.type == Type.Po;
   }
 }

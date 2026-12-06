@@ -5,7 +5,6 @@ package com.game.janggi.ex.util;
 public class Point {
 
   private static Point[] pointlist = new Point[9 * 10];
-
   {
     for (int code = 0; code < (9 * 10); code++) {
       pointlist[code] = new Point(code);
@@ -41,8 +40,8 @@ public class Point {
   public int code() {
     return code;
   }
-  
-  public int hashcode(){
+
+  public int hashcode() {
     return code;
   }
 
