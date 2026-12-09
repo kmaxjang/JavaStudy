@@ -20,11 +20,8 @@ public enum Piece {
   ChoSa(Cho, Sa), //
   ChoByeong(Cho, Jol);
 
-<<<<<<< HEAD
   private static final Piece[] piecelist = Piece.values();
-=======
-  private static Piece[] piecelist = Piece.Values();
->>>>>>> branch 'master' of https://github.com/kmaxjang/JavaStudy.git
+
   public final Group group;
   public final Type type;
   public final int code;

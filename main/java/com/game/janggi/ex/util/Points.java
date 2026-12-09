@@ -1,7 +1,6 @@
 package com.game.janggi.ex.util;
 
 import java.util.Iterator;
-import com.game.janggi.ex.util.Point;
 
 // 좌표들 기역
 public class Points {
@@ -24,7 +23,8 @@ public class Points {
   }
 
   public boolean add(Point p) {
-    if (p == null) return false;
+    if (p == null)
+      return false;
     code[limet] = p.code;
     limet++;
     return true;

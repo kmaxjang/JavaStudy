@@ -4,12 +4,12 @@ import java.util.Iterator;
 
 import com.game.janggi.ex.Board;
 import com.game.janggi.ex.mod.Piece;
-import com.game.janggi.ex.mod.PieceMove;
+import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
 import com.game.janggi.ex.util.Points;
 
-public class Sag implements PieceMove {
+public class Sag implements Moveable {
 
 	private Board board;
 	private Points points = new Points(8);

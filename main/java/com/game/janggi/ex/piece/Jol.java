@@ -1,103 +1,79 @@
 package com.game.janggi.ex.piece;
 
 import java.util.Iterator;
-
-import com.game.janggi.ex.Board;
+import com.game.janggi.Group;
+import com.game.janggi.ex.mod.Board;
 import com.game.janggi.ex.mod.Piece;
-import com.game.janggi.ex.mod.PieceMove;
-import com.game.janggi.ex.mod.Piece.Team;
+import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
 import com.game.janggi.ex.util.Points;
 
-public class Jol implements PieceMove {
+public class Jol implements Moveable {
 
-	private Board board;
-	private Points points = new Points(5);
-	private Piece tmp_piece;
-	private Point[] castle;
+  private Points points = new Points(5);
 
-	public Jol() {
-	}
+  public Jol() {}
 
-	/*
-	 * null = 기록 다른편일땄1�7 = 기록 장군을1�7 아닐땄1�7= 기록
-	 */
-	public Iterator<Point> moveable(Board b, Piece jol) {
-		this.board = b;
-		castle = (jol.getTeamName() == Team.HAN) ? board.castleup : board.castledown;
-		points.clear();
-		Move.point.set(jol.getPosition());
-		Move.LEFT.move();
-		if (Move.point.getX() >= board.MIN_X)
-			moveChack(jol, Move.point);
-		Move.point.set(jol.getPosition());
-		Move.RIGHT.move();
-		if (Move.point.getX() < board.MAX_X)
-			moveChack(jol, Move.point);
+  public Iterator<Point> moveable(Point nowpoint, Piece piece, Board board) {
+ 
+    if (Move.LEFT.isScope(nowpoint)) {
+      moveChack(Move.LEFT.go(nowpoint), piece, board);
+    }
+    if (Move.RIGHT.isScope(nowpoint)) {
+      moveChack(Move.RIGHT.go(nowpoint), piece, board);
+    }
+    Move move = (piece.group() == Group.Han) ? Move.DOWN : Move.UP;
+    if (move.isScope(nowpoint)) {
+      moveChack(move.go(nowpoint), piece, board);
+    }
 
-		if (jol.getTeamName() == Team.HAN) {
-			Move.point.set(jol.getPosition());
-			Move.DOWN.move();
-			if (Move.point.getY() < board.MAX_Y)
-				moveChack(jol, Move.point);
+    move = Board.castle.get(nowpoint);    
+    if (move != null) {
+      switch (piece.group()) {
+        case Han:
+          switch (move) {
+            case UP:
+              moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
+              moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
+              break;
+            case RIGHTDOWN:
+              moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
+              break;
+            case LEFTDOWN:
+              moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
+          }
+          break;
+        case Cho:
+          switch (move) {
+            case UP:
+              moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
+              moveChack(Move.LEFTUP.go(nowpoint), piece, board);
+              break;
+            case RIGHTUP:
+              moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
+              break;
+            case LEFTUP:
+              moveChack(Move.LEFTUP.go(nowpoint), piece, board);
+          }
+      }      
+    return points.getMovable();
+  }
 
-			if (jol.getPosition().equals(castle[0])) {
-				Move.point.set(jol.getPosition());
-				Move.RIGHTDOWN.move();
-				moveChack(jol, Move.point);
-			} else if (jol.getPosition().equals(castle[2])) {
-				Move.point.set(jol.getPosition());
-				Move.LEFTDOWN.move();
-				moveChack(jol, Move.point);
-			} else if (jol.getPosition().equals(castle[4])) {
-				Move.point.set(jol.getPosition());
-				Move.LEFTDOWN.move();
-				moveChack(jol, Move.point);
-				Move.point.set(jol.getPosition());
-				Move.RIGHTDOWN.move();
-				moveChack(jol, Move.point);
-			}
-		} else {
-			Move.point.set(jol.getPosition());
-			Move.UP.move();
-			if (Move.point.getY() >= board.MIN_Y)
-				moveChack(jol, Move.point);
+  public boolean move(Point p) {
 
-			if (jol.getPosition().equals(castle[6])) {
-				Move.point.set(jol.getPosition());
-				Move.RIGHTUP.move();
-				moveChack(jol, Move.point);
-			} else if (jol.getPosition().equals(castle[8])) {
-				Move.point.set(jol.getPosition());
-				Move.LEFTUP.move();
-				moveChack(jol, Move.point);
-			} else if (jol.getPosition().equals(castle[4])) {
-				Move.point.set(jol.getPosition());
-				Move.LEFTUP.move();
-				moveChack(jol, Move.point);
-				Move.point.set(jol.getPosition());
-				Move.RIGHTUP.move();
-				moveChack(jol, Move.point);
-			}
-		}
-		return points.getMovable();
-	}
+    return false;
+  }
 
-	public boolean move(Point p) {
-
-		return false;
-	}
-
-	private boolean moveChack(Piece jol, Point p) {
-		tmp_piece = board.getPiece(p);
-		if (tmp_piece == null) {
-			points.add(p);
-			return true;
-		}
-		if (jol.isTeam(tmp_piece)) {
-			points.add(p);
-		}
-		return false;
-	}
+  private boolean moveChack(Point point, Piece piece, Board Point p) {
+    tmp_piece = board.getPiece(p);
+    if (tmp_piece == null) {
+      points.add(p);
+      return true;
+    }
+    if (jol.isTeam(tmp_piece)) {
+      points.add(p);
+    }
+    return false;
+  }
 }

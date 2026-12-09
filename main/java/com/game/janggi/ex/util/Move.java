@@ -11,7 +11,7 @@ public enum Move {
   LEFT(-1, 0), //
   LEFTUP(-1, -1);
 
-  public static final Move[] loop = {UP, RIGHT, DOWN, LEFT};
+  public static final Move[] direction = Move.values();
 
   private final int movex;
   private final int movey;
@@ -32,7 +32,7 @@ public enum Move {
   }
 
   public Point go(Point p) {
-    return isScope(p) ? Point.in(p.x + movex, p.y + movey) : null;
+    return Point.in(p.x + movex, p.y + movey);
   }
 
   // p에서 move 만큼 이동후 범위판단
@@ -44,5 +44,9 @@ public enum Move {
 
   public static boolean isScope(int p, int min, int max) {
     return p > min && p < max;
+  }
+
+  public static Move direction(int roteto) {
+    return direction[(7 + roteto) % direction.length];
   }
 }
