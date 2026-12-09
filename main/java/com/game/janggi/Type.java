@@ -11,6 +11,28 @@ import com.game.janggi.Piece;
 public enum Type implements Moveable {
   King(1, 0) {
     public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
+  
+  Move move = Board.castle.get(nowpoint);
+  
+  if(move != null){
+    switch(move){
+      case UP:
+      for(int s=0; s< Move.direction.length; s++)
+  {
+    moveChack(Move.direction[s].go(nowpoint), piece, board);
+  }    break;
+      default:
+      for(int s=-1; s< 2; s++){
+        moveChack(move.spin(s).go(nowpoint),piece.board);
+      }
+    }
+  }else{
+  
+    for(int s= 0; s < 3;s +=2){
+      moveChack(move.spin(s).go(nowpoint),piece,board);
+    }
+  }
+
       return null;
     }    
   }, //
@@ -19,12 +41,10 @@ public enum Type implements Moveable {
       Point tmp;
       for (int loop = 0; loop < Move.direction.length; loop += 2) {
         tmp = nowpoint;
-        Move move = Move.direction[loop];
+        Move move = Move.direction(loop);
         while (move.isScope(tmp)) {
           tmp = move.go(tmp);
-          if (!moveChack(tmp, piece, board)) {
-            break;
-          }
+          if (!moveChack(tmp, piece, board)) break;  
         }
       }
       Move move = Board.castle.get(nowpoint);
@@ -37,7 +57,8 @@ public enum Type implements Moveable {
             moveChack(Move.LEFTUP.go(nowpoint), piece, board);
             break;
           default:
-            if (moveChack(tmp = move.go(nowpoint), piece, board)) {
+          tmp = move.go(nowpoint);
+            if (moveChack(tmp, piece, board)) {
               moveChack(move.go(tmp), piece, board);
             }
         }
@@ -53,40 +74,28 @@ public enum Type implements Moveable {
       Point tmp;
       for (int loop = 0; loop < Move.direction.length; loop += 2) {
         tmp = nowpoint;
-        Move move = Move.direction[loop];
+        Move move = Move.direction(loop);
         while (move.isScope(tmp)) {
           tmp = move.go(tmp);
           Piece hadle = board.getPiece(tmp);
           if (hadle != null) {
             if (hadle.isPo())
               break;
-            tmp = move.go(tmp);
             while (move.isScope(tmp)) {
               tmp = move.go(tmp);
-              hadle = board.getPiece(tmp);
-              if (hadle != null) {
-                if (hadle.isPo())
-                  break;
-                moveChack(tmp, piece, board);
-                break;
-              }
+              if (!moveChack(tmp,piece,board))
+                break;             
             }
             break;
           }
         }
       }
       Move move = Board.castle.get(nowpoint);
-      if (move != null) {
-        switch (move) {
-          case UP: // center
-            break;
-          default:
-            tmp = move.go(nowpoint);
-            Piece hadle = board.getPiece(tmp);
-            if (hadle != null && !hadle.isPo()) {
-              moveChack(move.go(tmp), piece, board);
-            }
-        }
+      if (move != null && move != Move.UP) {
+         tmp = move.go(nowpoint);
+         Piece hadle = board.getPiece(tmp);
+         if (hadle != null && !hadle.isPo())
+            moveChack(move.go(tmp), piece, board);
       }
     
       return null;
@@ -94,16 +103,17 @@ public enum Type implements Moveable {
   }, //
   Ma(4, 4) {
     public Iterator<MoveChose> moveable(Point nowpoint,Piece piece, Board board) {
-      for (int d = 7; d < 14; d += 2) {
+      for (int d = 0; d < 8; d += 2) {
         Point tmp = nowpoint;
-        if (Move.direction(d).isScope(tmp)) {
-          tmp = Move.direction(d).go(tmp);
-          if (board.getPiece(tmp) == null) {
-            if (Move.direction(d + 1).isScope(tmp)) {
-              moveChack(Move.direction(d + 1).go(tmp), piece, board);
+        Move move = Move.UP.spin(d)
+        if (move.isScope(tmp)) {
+          tmp = move.go(tmp);
+          if (board.getPiece(tmp) == null) {  
+            if (move.spin(1).isScope(tmp)) {
+              moveChack(move.spin(1).go(tmp), piece, board);
             }
-            if (Move.direction(d - 1).isScope(tmp)) {
-              moveChack(Move.direction(d - 1).go(tmp), piece, board);
+            if (move.spin(-1).isScope(tmp)) {
+              moveChack(move.spin(-1).go(tmp), piece, board);
             }
           }
         }
@@ -113,21 +123,25 @@ public enum Type implements Moveable {
   }, //
   Sang(5, 3) {
     public Iterator<MoveChose> moveable(Point nowpoint, Board board) {
-      for (int d = 7; d < 14; d += 2) {
+      for (int d = 0; d < 8; d += 2) {
         Point tmp = nowpoint;
-        if (Move.direction(d).isScope(tmp)) {
-          tmp = Move.direction(d).go(tmp);
+        Move move = Move.UP.spin(d);
+        if (move.isScope(tmp)) {
+          tmp = move.go(tmp);
           if (board.getPiece(tmp) == null) {
-            if (Move.direction(d + 1).isScope(tmp)) {
-              Point tmp2 = Move.direction(d + 1).go(tmp);
-              if (Move.direction(d + 1).isScope(tmp2)) {
-              moveChack(Move.direction(d + 1).go(tmp2), piece, board);
+          Move move2 = move.spin(1);
+            if (move2.isScope(tmp)) {
+              Point tmp2 = move2.go(tmp);
+              if (board.getPiece(tmp2) == null && move2.isScope(tmp2)) {
+              moveChack(move2.go(tmp2), piece, board);
               }
             }
-            if (Move.direction(d - 1).isScope(tmp)) {
-              Point tmp2 = Move.direction(d + 1).go(tmp);
-              if (Move.direction(d + 1).isScope(tmp2)) {            
-              moveChack(Move.direction(d - 1).go(tmp2), piece, board);
+            move2 = move.spin(-1);
+            if (move2.isScope(tmp)) {
+              Point tmp2 = move2.go(tmp);
+              if (board.getPiece(tmp2) == null && move2.isScope(tmp2)) {
+              moveChack(move2.go(tmp2), piece, board);
+              }
             }
           }
         }
@@ -158,28 +172,30 @@ public enum Type implements Moveable {
         switch (piece.group()) {
           case Han:
             switch (move) {
-              case UP:
+              case UP: // Center
                 moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
                 moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
                 break;
               case RIGHTDOWN:
-                moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
+                moveChack(move.go(nowpoint), piece, board);
                 break;
               case LEFTDOWN:
-                moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
+                moveChack(move.go(nowpoint), piece, board);
+              default:
             }
             break;
           case Cho:
             switch (move) {
-              case UP:
+              case UP: // Center
                 moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
                 moveChack(Move.LEFTUP.go(nowpoint), piece, board);
                 break;
               case RIGHTUP:
-                moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
+                moveChack(move.go(nowpoint), piece, board);
                 break;
               case LEFTUP:
-                moveChack(Move.LEFTUP.go(nowpoint), piece, board);
+                moveChack(move.go(nowpoint), piece, board);
+              default:
             }
         }
       return null;
