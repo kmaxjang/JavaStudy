@@ -2,13 +2,13 @@ package com.game.janggi.ex.mod;
 
 public interface Play {
 
-  public boolean turnEnd(Piece number);
+  public boolean turnEnd(String number);
 
-  public Piece gameover();
+  public String gameover();
 
   public boolean turn();
 
-  public Piece getTime();
+  public String getTime();
 
   public boolean team();
 

@@ -10,29 +10,11 @@ public class Board {
   // 장기말 목록
   private Hashtable<Point, Piece> piecelist = new Hashtable<>();
   // 한 궁좌표
-  public final Point[] castleup = {
-    Point.in(3, 0),
-    Point.in(4, 0),
-    Point.in(5, 0),
-    Point.in(3, 1),
-    Point.in(4, 1),
-    Point.in(5, 1),
-    Point.in(3, 2),
-    Point.in(4, 2),
-    Point.in(5, 2),
-  };
+  public final Point[] castleup = {Point.in(3, 0), Point.in(4, 0), Point.in(5, 0), Point.in(3, 1),
+      Point.in(4, 1), Point.in(5, 1), Point.in(3, 2), Point.in(4, 2), Point.in(5, 2),};
   // 초 궁좌표
-  public final Point[] castledown = {
-    Point.in(3, 7),
-    Point.in(4, 7),
-    Point.in(5, 7),
-    Point.in(3, 8),
-    Point.in(4, 8),
-    Point.in(5, 8),
-    Point.in(3, 9),
-    Point.in(4, 9),
-    Point.in(5, 9),
-  };
+  public final Point[] castledown = {Point.in(3, 7), Point.in(4, 7), Point.in(5, 7), Point.in(3, 8),
+      Point.in(4, 8), Point.in(5, 8), Point.in(3, 9), Point.in(4, 9), Point.in(5, 9),};
 
   public Board() {}
 
@@ -48,7 +30,7 @@ public class Board {
     return false;
   }
 
-  public Iterator<Piece> getPieceList() {
+  public Iterator<Point> getPieceList() {
     return piecelist.keySet().iterator();
   }
 
@@ -58,14 +40,12 @@ public class Board {
 }
 
 /*
-자리 정보
-
-Point Point(불변)
-piece null Piece(현재 장기말)
-move null Piece waycode...(이동 통로)
-
-waycode 
-
-
-
-*/
+ * 자리 정보
+ * 
+ * Point Point(불변) piece null Piece(현재 장기말) move null Piece waycode...(이동 통로)
+ * 
+ * waycode
+ * 
+ * 
+ * 
+ */

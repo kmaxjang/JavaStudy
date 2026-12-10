@@ -109,11 +109,11 @@ public enum Type implements Moveable {
         if (move.isScope(tmp)) {
           tmp = move.go(tmp);
           if (board.getPiece(tmp) == null) {  
-            if (move.spin(1).isScope(tmp)) {
-              moveChack(move.spin(1).go(tmp), piece, board);
+            if (move.cw().isScope(tmp)) {
+              moveChack(move.cw().go(tmp), piece, board);
             }
-            if (move.spin(-1).isScope(tmp)) {
-              moveChack(move.spin(-1).go(tmp), piece, board);
+            if (move.ccw().isScope(tmp)) {
+              moveChack(move.ccw().go(tmp), piece, board);
             }
           }
         }

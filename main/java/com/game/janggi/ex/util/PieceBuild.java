@@ -1,7 +1,8 @@
 package com.game.janggi.ex.util;
 
-import com.game.janggi.ex.mod.Piece.Group;
-import com.game.janggi.ex.mod.Piece.Type;
+import com.exproject.pattern.thread.Piece;
+import com.game.janggi.Group;
+import com.game.janggi.Type;
 import com.game.janggi.ex.util.Point;
 
 public class PieceBuild {
@@ -13,20 +14,13 @@ public class PieceBuild {
   private Type take = null;
 
   public void set(String piece) {
-    group = Group.get(piece.substring(0, 1));
-    type = Type.get(piece.substring(1, 2));
-    now = Point.in(piece.substring(2, 4));
-    old = Point.in(piece.substring(4, 6));
-    int k = Integer.parseInt(piece.substring(6));
-    take = (k == 0)? null:Type.get(piece.substring(6));
+
   }
-  
+
   public enum PieceCode {
     GROUP(0), //
     TYPE(1), //
-    NOWPOINT(2),
-    OLDPOINT(3),
-    TAKEPIECE(4); //
+    NOWPOINT(2), OLDPOINT(3), TAKEPIECE(4); //
 
     public final int code;
 
@@ -54,12 +48,12 @@ public class PieceBuild {
   public Type takeType() {
     return take;
   }
-  
-  public Piece createPiece(int piece){
+
+  public Piece createPiece(int piece) {
     return null;
   }
-  
-  public int createPieceCode(Piece piece, Point move, Type takepiece){
+
+  public int createPieceCode(Piece piece, Point move, Type takepiece) {
     return 0;
   }
 }

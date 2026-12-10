@@ -1,8 +1,8 @@
 package com.game.janggi.ex;
 
 import com.game.janggi.ex.mod.Board;
-import com.game.janggi.ex.mod.Piece;
-import com.game.janggi.ex.mod.Piece.Group;
+import com.game.janggi.Piece;
+import com.game.janggi.Group;
 import com.game.janggi.ex.util.Point;
 import java.util.Iterator;
 import java.util.Timer;
@@ -27,22 +27,20 @@ public class BoardGame {
     gr.setMaSagPosition(true, 4);
     gr.setMaSagPosition(false, 1);
 
-    bd = gr.getBoard();
+    bd = (Board) gr.getBoard();
   }
 
   public void play(Point p) {
 
     if (choice) {
-      if (bd.setMove(piece, p)) {
-        turn = !turn;
-      }
+      turn = !turn;
       choice = false;
       display(null);
       return;
     }
-    
+
     piece = bd.getPiece(p);
-    if (piece != null && piece.group() == Group.CHO) {
+    if (piece != null && piece.group == Group.Cho) {
       display(piece);
       choice = true;
     }
@@ -51,7 +49,8 @@ public class BoardGame {
   public void display(Piece p) {
     clear();
     marker();
-    if (p != null) marker2(p);
+    if (p != null)
+      marker2(p);
     System.out.println(" 0 1 2 3 4 5 6 7 8 ");
     for (int y = 0; y < board[0].length; y++) {
       System.out.print(y);
@@ -67,14 +66,14 @@ public class BoardGame {
     Piece piece;
     Iterator<Point> i = bd.getPiecePointList();
     while (i.hasNext()) {
-      Point p= i.next();
-      board[p.x][p.y] = bd.getPiece(p).code;
+      Point p = i.next();
+      board[p.x][p.y] = bd.getPiece(p).name();
     }
   }
 
   public void marker2(Piece piece) {
     Point p;
-    Iterator<Point> i = bd.movable(piece);
+    Iterator<Point> i = null;
     while (i.hasNext()) {
       p = i.next();
       board[p.x][p.y] = movable_mark;
@@ -92,70 +91,70 @@ public class BoardGame {
   boolean timer_turn = true;
   int count = 0;
   int count2 = 0;
-    Timer timer = new Timer();
-    TimerTask tt = new TimerTask(){
-      
-      public void run(){
-        System.out.println("5분됐닄1�7"+ timer_turn +" "+count+" "+ count2);
-      //  timer_turn =(timer_turn)? false: true;
-        if(timer_turn){
-          count++;
-        }else{
-          count2++;
-        }
-     //   this.cancel();
+  Timer timer = new Timer();
+  TimerTask tt = new TimerTask() {
+
+    public void run() {
+      System.out.println("5분됐닄1�7" + timer_turn + " " + count + " " + count2);
+      // timer_turn =(timer_turn)? false: true;
+      if (timer_turn) {
+        count++;
+      } else {
+        count2++;
       }
-    };
-    
-    public void timerStart(){
+      // this.cancel();
+    }
+  };
+
+  public void timerStart() {
     System.out.println("탄1�7이머 작동");
-    timer.schedule(tt,0,1000);
-     
-  System.out.println(timer.purge());
-    while(count < 30){
-      
+    timer.schedule(tt, 0, 1000);
+
+    System.out.println(timer.purge());
+    while (count < 30) {
+
     }
     timer.cancel();
-//    timer.schedule(tt,1000*20);
+    // timer.schedule(tt,1000*20);
     System.out.println("시스템종룄1�7");
-    
-    }
-    
+
+  }
+
   public static void main(Piece[] arg) {
 
     BoardGame bg = new BoardGame();
-    Point pp = Point.in(0,6);
+    Point pp = Point.in(0, 6);
 
     bg.play(pp);
-    pp = Point.in(1,6);
+    pp = Point.in(1, 6);
     bg.play(pp);
 
-    pp = Point.in(0,3);
+    pp = Point.in(0, 3);
     bg.play(pp);
-    pp = Point.in(1,3);
+    pp = Point.in(1, 3);
     bg.play(pp);
 
-    pp = Point.in(0,9);
+    pp = Point.in(0, 9);
     bg.play(pp);
-    pp = Point.in(0,0);
+    pp = Point.in(0, 0);
     bg.play(pp);
-    
-    pp = Point.in(1,2);
-    bg.play(pp);
-    pp = Point.in(1,6);
-    bg.play(pp);
-    
-    pp = Point.in(0,3);
-    bg.play(pp);
-    pp = Point.in(1,3);
-    bg.play(pp);  
-    
-    pp = Point.in(0,0);
-    bg.play(pp);
-    pp = Point.in(0,1);
-    bg.play(pp);
-    
 
- // bg.timerStart();
+    pp = Point.in(1, 2);
+    bg.play(pp);
+    pp = Point.in(1, 6);
+    bg.play(pp);
+
+    pp = Point.in(0, 3);
+    bg.play(pp);
+    pp = Point.in(1, 3);
+    bg.play(pp);
+
+    pp = Point.in(0, 0);
+    bg.play(pp);
+    pp = Point.in(0, 1);
+    bg.play(pp);
+
+
+    // bg.timerStart();
   }
 }

@@ -6,30 +6,25 @@ import com.game.janggi.ex.util.Point;
 
 public class MainClass {
 
-	public static void msg(String msg) {
-		System.out.println(msg);
-	}
+  public static void msg(String msg) {
+    System.out.println(msg);
+  }
 
-	public static void main(String[] args) {
-		msg("Janggi king");
-		Point point = Point.in(0,9);
+  public static void main(String[] args) {
+    msg("Janggi king");
+    Point point = Point.in(0, 9);
 
-		msg(point.toString());
+    msg(point.toString());
 
-		PieceBuild pb = new PieceBuild();
-		pb.set("1732127");
-		msg("1732127");
-		msg(pb.getGroup().name());
-		msg(pb.getName().name());
-		msg(pb.getPosition().toString());
-		msg(pb.getOldPosition().toString());
-		msg(pb.getKillName().name());
+    PieceBuild pb = new PieceBuild();
+    pb.set("1732127");
+    msg("1732127");
 
-		Move[] way = Move.values();
-		msg(way[0].point.toString());
-		for (Move m : way) {
-			msg(m.name());
-		}
+    Move[] way = Move.values();
+    msg(way[0].toString());
+    for (Move m : way) {
+      msg(m.name());
+    }
 
-	}
+  }
 }

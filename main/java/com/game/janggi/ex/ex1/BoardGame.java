@@ -1,9 +1,7 @@
 package com.game.janggi.ex.ex1;
 
-import java.util.Iterator;
 import java.util.Timer;
 import java.util.TimerTask;
-import com.game.janggi.ex.mod.Board;
 import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 
@@ -14,14 +12,10 @@ public class BoardGame {
 
   public String[][] board = new String[9][10];
 
-  private GameRule gr;
-
-  private boolean turn = false;
   private boolean choice = false;
-  private Piece piece = null;
 
   public BoardGame() {
-    gr = new GameRule();
+    new GameRule();
   }
 
   public void play(Point p) {

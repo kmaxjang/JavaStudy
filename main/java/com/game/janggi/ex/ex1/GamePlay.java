@@ -2,6 +2,7 @@ package com.game.janggi.ex.ex1;
 
 import java.util.ArrayList;
 import java.util.List;
+import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.mod.Play;
 
 public class GamePlay {
@@ -25,7 +26,7 @@ public class GamePlay {
 
   private void setDefaultPath(String p1, String p2) {
     // now_path;
-  
+
   }
 
   private void record(String path) {
@@ -66,8 +67,8 @@ public class GamePlay {
   }
 
   public boolean addViewers(Player viewers) {
-    // 		viewers.setPath(now_path);
-    // 		viewers.setRecord(record);
+    // viewers.setPath(now_path);
+    // viewers.setRecord(record);
     return playerlist.add(viewers);
   }
 

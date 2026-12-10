@@ -3,6 +3,7 @@ package com.game.janggi.ex.piece;
 import java.util.Iterator;
 import com.game.janggi.Group;
 import com.game.janggi.ex.mod.Board;
+import com.game.janggi.ex.mod.MoveChose;
 import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
@@ -15,8 +16,9 @@ public class Jol implements Moveable {
 
   public Jol() {}
 
-  public Iterator<Point> moveable(Point nowpoint, Piece piece, Board board) {
+  public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
  
+    
     if (Move.LEFT.isScope(nowpoint)) {
       moveChack(Move.LEFT.go(nowpoint), piece, board);
     }
@@ -57,7 +59,7 @@ public class Jol implements Moveable {
               moveChack(Move.LEFTUP.go(nowpoint), piece, board);
           }
       }      
-    return points.getMovable();
+    return null;
   }
 
   public boolean move(Point p) {
