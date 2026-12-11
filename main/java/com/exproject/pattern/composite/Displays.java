@@ -1,6 +1,5 @@
 package com.exproject.pattern.composite;
 
-import java.util.Iterator;
 import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.util.Point;
 
@@ -82,20 +81,20 @@ public class Displays {
   }
 
   public void setPiece(Point p, int piece) {
-    board[p.y*maxy+p.x] = piece;
+    board[p.y * maxy + p.x] = piece;
   }
 
   public void setPieceMove(int x, int y, int mx, int my) {
-    board[my*maxy+mx] = board[y*maxy+x];
-    board[y*maxy+x] = 0;
+    board[my * maxy + mx] = board[y * maxy + x];
+    board[y * maxy + x] = 0;
   }
 
   public boolean moveable(int x, int y) {
-    return mark_check == y*maxy+x;
+    return mark_check == y * maxy + x;
   }
 
   public void move(Point p) {
-   
+
   }
 
   public static void main(Piece[] args) {

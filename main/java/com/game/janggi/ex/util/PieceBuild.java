@@ -3,7 +3,6 @@ package com.game.janggi.ex.util;
 import com.exproject.pattern.thread.Piece;
 import com.game.janggi.Group;
 import com.game.janggi.Type;
-import com.game.janggi.ex.util.Point;
 
 public class PieceBuild {
 

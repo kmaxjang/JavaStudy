@@ -1,12 +1,12 @@
 package com.game.janggi.ex;
 
-import com.game.janggi.ex.mod.Board;
-import com.game.janggi.Piece;
-import com.game.janggi.Group;
-import com.game.janggi.ex.util.Point;
 import java.util.Iterator;
 import java.util.Timer;
 import java.util.TimerTask;
+import com.game.janggi.Group;
+import com.game.janggi.Piece;
+import com.game.janggi.ex.mod.Board;
+import com.game.janggi.ex.util.Point;
 
 public class BoardGame {
 

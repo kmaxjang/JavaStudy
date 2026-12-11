@@ -1,7 +1,5 @@
 package com.grapic;
 
-import com.grapic.*;
-
 public class ExProject {
 
   public static void scr(String tt) {

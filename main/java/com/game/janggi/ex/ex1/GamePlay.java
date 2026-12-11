@@ -2,7 +2,6 @@ package com.game.janggi.ex.ex1;
 
 import java.util.ArrayList;
 import java.util.List;
-import com.game.janggi.ex.mod.Piece;
 import com.game.janggi.ex.mod.Play;
 
 public class GamePlay {
@@ -39,7 +38,7 @@ public class GamePlay {
       public boolean turnEnd(String path) {
         if (turn == team) {
           record(path);
-          turn = turn ? false : true;
+          turn = turn == false;
           for (Player itr : playerlist) {
             itr.updata(path);
           }

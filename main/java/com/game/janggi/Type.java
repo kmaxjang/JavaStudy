@@ -6,7 +6,7 @@ import com.game.janggi.ex.mod.MoveChose;
 import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
-import com.game.janggi.Piece;
+
 
 public enum Type implements Moveable {
   King(1, 0) {

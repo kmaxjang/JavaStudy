@@ -1,7 +1,6 @@
 package com.game.janggi.ex;
 
 import com.game.janggi.Piece;
-import com.game.janggi.ex.util.Point;
 
 /*
  * 장기번호 1 = 한 true 2 = 초 false 왕 졸 사 상 마 포 차 1 2 3 4 5 6 7 좌표 x y

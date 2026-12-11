@@ -1,9 +1,5 @@
 package com.exproject.pattern.composite;
 
-import com.exproject.pattern.composite.Observer;
-import com.exproject.pattern.composite.PlayData;
-import java.util.Iterator;
-
 public class Player implements Observer {
 
   private Point now_point = new Point(0, 0);
