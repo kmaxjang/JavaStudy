@@ -11,7 +11,7 @@ public enum Move {
   LEFT(-1, 0), //
   LEFTUP(-1, -1);
 
-  public static final Move[] direction = Move.values();
+  private static final Move[] direction = Move.values();
 
   private final int movex;
   private final int movey;
@@ -47,7 +47,7 @@ public enum Move {
   }
 
   public Move spin(int spin) {
-    return direction[(this.ordinal() + 7 + spin) % 7];
+    return direction[(this.ordinal() + spin) & 7];
   }
 
   public static Move orthogonal(int index) {

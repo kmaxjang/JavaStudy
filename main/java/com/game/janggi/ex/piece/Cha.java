@@ -15,32 +15,7 @@ public class Cha {
    * 
    */
   public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
-    Point tmp;
-    for (int loop = 0; loop < Move.direction.length; loop += 2) {
-      tmp = nowpoint;
-      Move move = Move.direction[loop];
-      while (move.isScope(tmp)) {
-        tmp = move.go(tmp);
-        if (!moveChack(tmp, piece, board)) {
-          break;
-        }
-      }
-    }
-    Move move = Board.castle.get(nowpoint);
-    if (move != null) {
-      switch (move) {
-        case UP:
-          moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
-          moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
-          moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
-          moveChack(Move.LEFTUP.go(nowpoint), piece, board);
-          break;
-        default:
-          if (moveChack(tmp = move.go(nowpoint), piece, board)) {
-            moveChack(move.go(tmp), piece, board);
-          }
-      }
-    }
+
     // return points.getMovable();
     return null;
   }

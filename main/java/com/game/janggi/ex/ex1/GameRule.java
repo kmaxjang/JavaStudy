@@ -5,11 +5,10 @@ import com.game.janggi.ex.util.Point;
 import com.game.janggi.Group;
 import com.game.janggi.Type;
 
-
 public class GameRule {
 
-public static final int BOARDX = 9;
-public static final int BOARDY = 10;
+  public static final int BOARDX = 9;
+  public static final int BOARDY = 10;
 
   // 한 궁좌표
   // 초 궁좌표 y=+7
@@ -37,32 +36,30 @@ public static final int BOARDY = 10;
     SMMS(Type.Sang, Type.Ma, Type.Ma, Type.Sang), //
     SMSM(Type.Sang, Type.Ma, Type.Sang, Type.Ma);
 
-    private int[] plan = {1010,1020,1060,1070};
+    private int[] plan = {1010, 1020, 1060, 1070};
 
     private SangPlan(Type... type) {
       int i = 0;
-      for (Type piece : type) {
-        plan[i] += piece.code*100;
+      for (Type piecetype : type) {
+        plan[i] += piecetype.code * 100;
         i++;
       }
     }
 
     public int[] batch(Group group) {
-    int[] tmp = new int[plan.length];       
-      for(int i=0; i < plan.length; i++){
-        tmp[i] += plan[i]+(group == Group.Han)?0:1009;
+      int[] tmp = new int[plan.length];
+      for (int i = 0; i < plan.length; i++) {
+        tmp[i] += plan[i] + (group == Group.Han ? 0 : 1009);
       }
       return tmp;
     }
   }
 
   public enum PieceCode {
-   
     PIECE, //
     NOWPOINT, //
     OLDPOINT, //
-    TAKETYPE;  
-    
+    TAKETYPE;
   };
 
   public GameRule() {}

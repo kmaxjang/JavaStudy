@@ -1,72 +1,64 @@
 package com.game.janggi.ex3.game.util;
 
+import java.util.HashMap;
 import java.util.Iterator;
 
-import com.game.janggi.ex3.game.Point;
+import com.game.janggi.ex.util.Point;
 
 /*
  * 복사됨
  */
 public class MovePoints {
 
-	private Point[] list;
-	private int limet = -1;
+  private HashMap<Point, String> list;
+  private int limet = -1;
+  private int length;
 
-	public MovePoints(int lenght) {
-		list = new Point[lenght];
-	}
+  public MovePoints(int length) {
+    this.length = length;
+  }
 
-	public MovePoints(MovePoints mps) {
-		list = new Point[mps.getLimet()];
-		Iterator<Point> iter = mps.getIterate();
-		while (iter.hasNext()) {
-			add(iter.next());
-		}
-	}
+  public MovePoints(MovePoints mps) {
+    // list = new HashMap<>(mps);
+  }
 
-	public void add(Point p) {
-		limet++;
-		list[limet] = p;
-	}
+  public void add(Point p, String msg) {
+    list.put(p, "");
+  }
 
-	public boolean comper(Point p) {
-		for (int i = 0; i < limet; i++) {
-			if (list[i].comper(p)) {
-				return true;
-			}
-		}
-		return false;
-	}
+  public boolean comper(Point p) {
+    return list.containsKey(p);
+  }
 
-	public void reset() {
-		limet = -1;
-	}
+  public void reset() {
+    limet = -1;
+  }
 
-	public int getLimet() {
-		return limet;
-	}
+  public int getLimet() {
+    return limet;
+  }
 
-	public Iterator<Point> getIterate() {
-		return new Iterator<Point>() {
+  public Iterator<Point> getIterate() {
+    return new Iterator<Point>() {
 
-			private int count = limet;
-			private Point[] iter;
-			{
-				System.arraycopy(list, 0, iter, 0, limet);
-			}
+      private int count = limet;
+      private Point[] iter;
+      {
+        System.arraycopy(list, 0, iter, 0, limet);
+      }
 
-			@Override
-			public boolean hasNext() {
-				return (count < 0);
-			}
+      @Override
+      public boolean hasNext() {
+        return (count < 0);
+      }
 
-			@Override
-			public Point next() {
-				Point tmp = iter[count];
-				count--;
-				return tmp;
-			}
+      @Override
+      public Point next() {
+        Point tmp = iter[count];
+        count--;
+        return tmp;
+      }
 
-		};
-	}
+    };
+  }
 }

@@ -2,13 +2,12 @@ package com.game.janggi.ex;
 
 import com.game.janggi.Piece;
 import com.game.janggi.ex.util.Point;
-import java.util.Hashtable;
-import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 
 public class Board {
   // 장기말 목록
-  private Hashtable<Point, Piece> piecelist = new Hashtable<>();
+  private HashMap<Point, Piece> piecelist = new HashMap<>();
   // 한 궁좌표
   public final Point[] castleup = {Point.in(3, 0), Point.in(4, 0), Point.in(5, 0), Point.in(3, 1),
       Point.in(4, 1), Point.in(5, 1), Point.in(3, 2), Point.in(4, 2), Point.in(5, 2),};
@@ -30,8 +29,8 @@ public class Board {
     return false;
   }
 
-  public Iterator<Point> getPieceList() {
-    return piecelist.keySet().iterator();
+  public Iterable<Point> getPieceList() {
+    return piecelist.keySet();
   }
 
   public Iterator<Point> movable(Piece piece) {

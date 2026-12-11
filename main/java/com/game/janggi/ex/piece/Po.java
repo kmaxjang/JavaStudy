@@ -3,11 +3,13 @@ package com.game.janggi.ex.piece;
 import java.util.Iterator;
 import com.game.janggi.Piece;
 import com.game.janggi.ex.mod.Board;
+import com.game.janggi.ex.mod.MoveChose;
+import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
 import com.game.janggi.ex.util.Points;
 
-public class Po implements PieceMove {
+public class Po implements Moveable {
   public Po() {
 
   }
@@ -15,11 +17,11 @@ public class Po implements PieceMove {
   /*
    * null = 기록 다른편일땄1�7 = 기록 장군을1�7 아닐땄1�7= 기록
    */
-  public Iterator<Point> moveable(Point nowpoint, Piece piece, Board board) {
+  public Iterator moveable(Point nowpoint, Piece piece, Board board) {
     Point tmp;
-    for (int loop = 0; loop < Move.direction.length; loop += 2) {
+    for (int loop = 0; loop < 4; loop++) {
       tmp = nowpoint;
-      Move move = Move.direction[loop];
+      Move move = Move.diagonal(loop);
       while (move.isScope(tmp)) {
         tmp = move.go(tmp);
         Piece hadle = board.getPiece(tmp);
@@ -54,19 +56,12 @@ public class Po implements PieceMove {
           }
       }
     }
-    return points.getMovable();
+    return null;
   }
 
   private boolean moveChack(Point p, Piece piece, Board board) {
-    Piece tmp_piece = board.getPiece(p);
-    if (tmp_piece == null) {
-      // 빈공간
-      points.add(p);
-      return true;
-    }
-    if (!tmp_piece.isPo() && piece.isEnemy(tmp_piece)) {
-      points.add(p);
-    }
+
     return false;
   }
+
 }

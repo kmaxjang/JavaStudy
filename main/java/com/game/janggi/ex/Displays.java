@@ -47,13 +47,10 @@ public class Displays {
     screen();
   }
 
-  public void displaysUpdata(Iterator<Piece> list) {
+  public void displaysUpdata(Board cboard) {
     reSetBoard();
-
-    while (list.hasNext()) {
-      Piece piece = list.next();
-      Point point = Point.in(0, 0);
-      board[point.x][point.y] = piece;
+    for (Point point : cboard.getPieceList()) {
+      board[point.x][point.y] = cboard.getPiece(point);
     }
     screen();
   }
@@ -123,7 +120,7 @@ public class Displays {
     Displays ds = new Displays();
     com.game.janggi.ex.Board exboard = new com.game.janggi.ex.Board();
 
-    ds.displaysUpdata(exboard.getPieceList());
+    ds.displaysUpdata(exboard);
     piece = exboard.getPiece(0, 3);
     if (piece != null) {
       ds.moveable(null);
@@ -134,7 +131,7 @@ public class Displays {
     if (exboard.setMove(piece, tmp_point)) {
       System.out.println("말이동");
     }
-    ds.displaysUpdata(exboard.getPieceList());
+    ds.displaysUpdata(exboard);
 
     // ds.setPieceMove(0, 6, 1, 6);
     // ds.move(new Point(1, 7));

@@ -4,7 +4,7 @@ import java.util.Iterator;
 import com.game.janggi.Group;
 import com.game.janggi.ex.mod.Board;
 import com.game.janggi.ex.mod.MoveChose;
-import com.game.janggi.ex.mod.Piece;
+import com.game.janggi.Piece;
 import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
@@ -17,22 +17,21 @@ public class Jol implements Moveable {
   public Jol() {}
 
   public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
- 
-    
+
     if (Move.LEFT.isScope(nowpoint)) {
       moveChack(Move.LEFT.go(nowpoint), piece, board);
     }
     if (Move.RIGHT.isScope(nowpoint)) {
       moveChack(Move.RIGHT.go(nowpoint), piece, board);
     }
-    Move move = (piece.group() == Group.Han) ? Move.DOWN : Move.UP;
+    Move move = (piece.group == Group.Han) ? Move.DOWN : Move.UP;
     if (move.isScope(nowpoint)) {
       moveChack(move.go(nowpoint), piece, board);
     }
 
-    move = Board.castle.get(nowpoint);    
+    move = Board.castle.get(nowpoint);
     if (move != null) {
-      switch (piece.group()) {
+      switch (piece.group) {
         case Han:
           switch (move) {
             case UP:
@@ -58,7 +57,8 @@ public class Jol implements Moveable {
             case LEFTUP:
               moveChack(Move.LEFTUP.go(nowpoint), piece, board);
           }
-      }      
+      }
+    }
     return null;
   }
 
@@ -67,15 +67,9 @@ public class Jol implements Moveable {
     return false;
   }
 
-  private boolean moveChack(Point point, Piece piece, Board Point p) {
-    tmp_piece = board.getPiece(p);
-    if (tmp_piece == null) {
-      points.add(p);
-      return true;
-    }
-    if (jol.isTeam(tmp_piece)) {
-      points.add(p);
-    }
+  private boolean moveChack(Point point, Piece piece, Board board) {
+
     return false;
   }
+
 }

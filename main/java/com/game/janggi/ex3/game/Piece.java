@@ -1,7 +1,7 @@
 package com.game.janggi.ex3.game;
 
 import com.exproject.pattern.composite.Point;
-import com.game.janggi.ex.mod.Piece.Group;
+import com.game.janggi.Group;
 import com.game.janggi.ex3.game.util.MovePoints;
 import com.game.janggi.ex3.game.util.PieceSet;
 
