@@ -10,8 +10,21 @@ import com.game.janggi.ex.util.Point;
 
 public enum Type implements Moveable {
   King(1, 0) {
+  Move move = Move.UP;
     public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
 
+//edge
+for(int s=0; s< 3; s++){
+  moveChack(move.spin(s).go(nowpoint),piece,board);
+}
+// wall
+for(int s=0; s<3; s++){
+  moveChack(move.diagonal(s).go(nowpoint),piece,board);
+}
+// center
+for(int s=0; s< 8; s++){
+  moveChack(move.spin(s).go(nowpoint),piece,board);
+}
       return null;
     }
   }, //
@@ -205,3 +218,13 @@ public enum Type implements Moveable {
     return false;
   }
 }
+
+
+/*
+빈칸
+말있음
+허들 (포)
+이동경로 (포,마,상)
+이동가능칸
+
+*/

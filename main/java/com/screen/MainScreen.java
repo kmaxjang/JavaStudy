@@ -81,13 +81,5 @@ public class MainScreen {
       System.out.println("Count " + count + " Time " + sleep);
       count++;
     }
-
-    Random random = new Random();
-    Set<Integer> uniqueNumbers = new HashSet<>();
-
-    IntStream.iterate(1, i -> i + 1).filter(i -> uniqueNumbers.size() < 100).limit(100)
-        .forEach(i -> uniqueNumbers.add(random.nextInt(100) + 1));
-
-    System.out.println("Unique random numbers: " + uniqueNumbers);
   }
 }
