@@ -80,7 +80,7 @@ public final class Cha implements Piecebuild {
         // 상 우 하 좌
         for (int w = 0; w < 4; w++) {
           tmp = piece_now_point;
-          Move move = Move.diagonal(w);
+          Move move = Move.UP.diagonal(w);
           while (true) {
             tmp = move.go(tmp);
             if (board.inLine(tmp)) {
@@ -106,7 +106,7 @@ public final class Cha implements Piecebuild {
         for (int edge = 0; edge < 4; edge++) {
           if (tmp.equals(palace_edge_point[edge]) || tmp.equals(palace_edge_point[edge + 4])) {
             int diagonal = (edge + 2) % 4;
-            tmp = Move.diagonal(diagonal).go(tmp);
+            tmp = Move.UP.diagonal(diagonal).go(tmp);
             if (board.isPiece(tmp)) {
               if (!board.getPiece(tmp).equals(group)) {
                 // 기록
@@ -117,7 +117,7 @@ public final class Cha implements Piecebuild {
               // 기록
               Msg.print("공백" + tmp);
               movepoints.add(tmp, "");
-              tmp = Move.diagonal(diagonal).go(tmp);
+              tmp = Move.UP.diagonal(diagonal).go(tmp);
               if (board.isPiece(tmp)) {
                 if (!board.getPiece(tmp).equals(group)) {
                   // 기록
@@ -158,7 +158,7 @@ public final class Cha implements Piecebuild {
         // 상 우 하 좌
         for (int w = 0; w < 4; w++) {
           tmp = piece_now_point;
-          Move move = Move.diagonal(w);
+          Move move = Move.UP.diagonal(w);
           while (true) {
             tmp = move.go(tmp);
             if (board.inLine(tmp)) {

@@ -25,8 +25,7 @@ public enum Move {
     Point mp = p;
     for (Move ms : move) {
       mp = ms.go(mp);
-      if (mp == null)
-        return null;
+      if (mp == null) return null;
     }
     return mp;
   }
@@ -35,10 +34,9 @@ public enum Move {
     return Point.in(p.x + movex, p.y + movey);
   }
 
-  // p에서 move 만큼 이동후 범위판단
+  // p에서 move쪽으로 이동후 범위판단
   public boolean isScope(Point p) {
-    if (p == null)
-      return false;
+    if (p == null) return false;
     return isScope(p.x + movex, -1, 9) && isScope(p.y + movey, -1, 10);
   }
 
@@ -47,25 +45,26 @@ public enum Move {
   }
 
   public Move spin(int spin) {
-    return direction[(this.ordinal() + spin) & 7];
+    return direction[(ordinal() + spin) & 7];
   }
 
+  // 절대값 동서남북
   public static Move orthogonal(int index) {
-    return direction[(index & 3) << 1];
+    return direction[((index & 3) << 1)];
   }
-
+  // 절대값 대각선
   public static Move diagonal(int index) {
     return direction[((index & 3) << 1) + 1];
   }
-
+  // 반대방향
   public Move reverse() {
     return direction[(ordinal() + 4) & 7];
   }
-
+  // 시계방향
   public Move cw() {
     return direction[(ordinal() + 1) & 7];
   }
-
+  // 반시계방향
   public Move ccw() {
     return direction[(ordinal() + 7) & 7];
   }

@@ -19,7 +19,7 @@ public class Po implements Moveable {
     Point tmp;
     for (int loop = 0; loop < 4; loop++) {
       tmp = nowpoint;
-      Move move = Move.diagonal(loop);
+      Move move = Move.UP.diagonal(loop);
       while (move.isScope(tmp)) {
         tmp = move.go(tmp);
         Piece hadle = board.getPiece(tmp);

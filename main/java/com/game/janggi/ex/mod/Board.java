@@ -28,5 +28,7 @@ public interface Board {
   public Iterator<Point> getPiecePointList();
 
   public Piece getPiece(Point point);
+  
+  public boolean isVacant(Point point);
 
 }

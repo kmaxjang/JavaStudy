@@ -16,9 +16,11 @@ public final class MainClass {
   public static void main(String[] args) {
 
     msg("자바연습 시작");
-    Point p = Point.in(1, 1);
+    Point p = Point.in(5, 5);
+    msg("Point"+p);
     Point mp;
     mp = Move.RIGHT.go(p);
+    
     msg(Move.DOWN.go(mp).toString());
     mp = Move.LEFTDOWN.go(mp);
     msg(Move.UP.go(mp).toString());

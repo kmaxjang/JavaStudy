@@ -51,7 +51,7 @@ public class DesignPatternMain {
 	
 	public static void main(String[] args) {
 		try {
-			Class instance = Class.forName("com.designpattern.DesignPatternMain");
+			Class<?> instance = Class.forName("com.designpattern.DesignPatternMain");
 			msg(""+instance.getCanonicalName());
 		} catch (ClassNotFoundException e) {
 			msg("클래스 불러오기 실패");

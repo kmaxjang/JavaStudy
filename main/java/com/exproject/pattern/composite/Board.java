@@ -1,7 +1,5 @@
 package com.exproject.pattern.composite;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.util.Iterator;
 
 public class Board {
@@ -12,8 +10,6 @@ public class Board {
   public final int maxy = 10;
 
   private int[][] board = new int[maxx][maxy];
-
-  private List<String> record = new ArrayList<String>();
 
   private boolean updata = false;
 

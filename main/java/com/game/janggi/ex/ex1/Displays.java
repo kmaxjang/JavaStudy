@@ -97,41 +97,35 @@ public class Displays {
 
   private String getPieceMark(Piece piece) {
     if (piece != null) {
-      switch (piece.group) {
-        case Han:
-          switch (piece.type) {
-            case King:
+      switch (piece) {
+            case HanKing:
               return "🦁";
-            case Cha:
+            case HanCha:
               return "🐅";
-            case Po:
+            case HanPo:
               return "🦌";
-            case Ma:
+            case HanMa:
               return "🐴";
-            case Sang:
+            case HanSang:
               return "🐘";
-            case Sa:
+            case HanSa:
               return "🐀";
-            case Jol:
+            case HanJol:
               return "🐵";
-          }
-        case Cho:
-          switch (piece.type) {
-            case King:
+            case ChoKing:
               return "🤴";
-            case Cha:
+            case ChoCha:
               return "👮‍♂️";
-            case Po:
+            case ChoPo:
               return "👨‍🚒";
-            case Ma:
+            case ChoMa:
               return "👨‍🍳";
-            case Sang:
+            case ChoSang:
               return "👨‍🔧";
-            case Sa:
+            case ChoSa:
               return "👨‍🏫";
-            case Jol:
+            case ChoByeong:
               return "👨‍🌾";
-          }
       }
     }
     return mark_background[0];

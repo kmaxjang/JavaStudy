@@ -2,10 +2,6 @@ package com.exproject.pattern.composite;
 
 public class Player implements Observer {
 
-  private Point now_point = new Point(0, 0);
-  private Points moveable = new Points(8);
-
-  private Board board;
   private boolean team;
   private final String[] info;
 

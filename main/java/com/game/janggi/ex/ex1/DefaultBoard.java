@@ -23,5 +23,10 @@ public class DefaultBoard implements Board {
   public Piece getPiece(Point point) {
     return piecelist.get(point);
   }
+  
+  @Override
+  public boolean isVacant(Point point) {
+    return !piecelist.containsKey(point);
+  }
 
 }

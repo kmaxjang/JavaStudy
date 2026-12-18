@@ -6,24 +6,32 @@ import com.game.janggi.ex.mod.MoveChose;
 import com.game.janggi.ex.mod.Moveable;
 import com.game.janggi.ex.util.Move;
 import com.game.janggi.ex.util.Point;
-
+import com.game.janggi.Castle;
 
 public enum Type implements Moveable {
   King(1, 0) {
-  Move move = Move.UP;
+  
     public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
-
-//edge
-for(int s=0; s< 3; s++){
-  moveChack(move.spin(s).go(nowpoint),piece,board);
-}
-// wall
-for(int s=0; s<3; s++){
-  moveChack(move.diagonal(s).go(nowpoint),piece,board);
-}
-// center
+ 
+ Castle zone = Castle.zone(nowpoint);
+ Move move = zone.direction(nowpoint);
+switch(zone){
+case Edge:
+  moveChack(move.cw().go(nowpoint),piece,board);
+   moveChack(move.go(nowpoint),piece,board);
+ moveChack(move.ccw().go(nowpoint),piece,board);
+break;
+case Wall:
+ moveChack(move.spin(-2).go(nowpoint),piece,board);
+ moveChack(move.go(nowpoint),piece,board);
+ moveChack(move.spin(2).go(nowpoint),piece,board);
+break;
+case Center:
 for(int s=0; s< 8; s++){
   moveChack(move.spin(s).go(nowpoint),piece,board);
+  }
+  break;
+default:
 }
       return null;
     }
@@ -33,27 +41,31 @@ for(int s=0; s< 8; s++){
       Point tmp;
       for (int loop = 0; loop < 4; loop++) {
         tmp = nowpoint;
-        Move move = Move.diagonal(loop);
+        Move move = Move.orthogonal(loop);
         while (move.isScope(tmp)) {
           tmp = move.go(tmp);
           if (!moveChack(tmp, piece, board))
             break;
         }
       }
-      Move move = Board.castle.get(nowpoint);
-      if (move != null) {
-        switch (move) {
-          case UP:
-            moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
-            moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
-            moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
-            moveChack(Move.LEFTUP.go(nowpoint), piece, board);
+      
+      Castle zone = Castle.zone(nowpoint);
+      if (zone != null) {
+        switch (zone) {
+          case Center:
+          for (int loop = 0; loop < 4; loop++) {
+        Move move = Move.diagonal(loop);
+       moveChack(move.go(nowpoint), piece, board);
+        }
             break;
-          default:
+          case Edge:
+            Move move = zone.direction(nowpoint);
             tmp = move.go(nowpoint);
             if (moveChack(tmp, piece, board)) {
               moveChack(move.go(tmp), piece, board);
             }
+            break;
+          default:
         }
       }
       // return points.getMovable();
@@ -67,12 +79,11 @@ for(int s=0; s< 8; s++){
       Point tmp;
       for (int loop = 0; loop < 4; loop++) {
         tmp = nowpoint;
-        Move move = Move.diagonal(loop);
+        Move move = Move.orthogonal(loop);
         while (move.isScope(tmp)) {
           tmp = move.go(tmp);
-          Piece hadle = board.getPiece(tmp);
-          if (hadle != null) {
-            if (hadle.isPo())
+          if (!board.isVacant(tmp)) {
+            if (board.getPiece(tmp).isPo())
               break;
             while (move.isScope(tmp)) {
               tmp = move.go(tmp);
@@ -83,11 +94,11 @@ for(int s=0; s< 8; s++){
           }
         }
       }
-      Move move = Board.castle.get(nowpoint);
-      if (move != null && move != Move.UP) {
+      Castle zone = Castle.zone(nowpoint);
+      if (zone == Castle.Edge) {
+      Move move =zone.direction(nowpoint);
         tmp = move.go(nowpoint);
-        Piece hadle = board.getPiece(tmp);
-        if (hadle != null && !hadle.isPo())
+        if (!board.isVacant(tmp) && !board.getPiece(tmp).isPo())
           moveChack(move.go(tmp), piece, board);
       }
 
@@ -96,12 +107,12 @@ for(int s=0; s< 8; s++){
   }, //
   Ma(4, 4) {
     public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
-      for (int d = 0; d < 8; d += 2) {
+      for (int d = 0; d < 4; d ++) {
         Point tmp = nowpoint;
-        Move move = Move.UP.spin(d);
-        if (move.isScope(tmp)) {
-          tmp = move.go(tmp);
-          if (board.getPiece(tmp) == null) {
+        Move move = Move.orthogonal(d);
+        if (move.isScope(nowpoint)) {
+          tmp = move.go(nowpoint);
+          if (board.isVacant(tmp)) {
             if (move.cw().isScope(tmp)) {
               moveChack(move.cw().go(tmp), piece, board);
             }
@@ -118,27 +129,25 @@ for(int s=0; s< 8; s++){
     public Iterator<MoveChose> moveable(Point nowpoint, Piece piece, Board board) {
       for (int d = 0; d < 8; d += 2) {
         Point tmp = nowpoint;
-        Move move = Move.UP.spin(d);
-        if (move.isScope(tmp)) {
-          tmp = move.go(tmp);
-          if (board.getPiece(tmp) == null) {
-            Move move2 = move.spin(1);
-            if (move2.isScope(tmp)) {
+        Move move = Move.orthogonal(d);
+        if (move.isScope(nowpoint) && board.isVacant(tmp = move.go(nowpoint))) {
+            Move move2 = move.cw();
+            if (move2.isScope(tmp) && board.isVacant(move2.go(tmp))) {
               Point tmp2 = move2.go(tmp);
-              if (board.getPiece(tmp2) == null && move2.isScope(tmp2)) {
+              if (move2.isScope(tmp2)) {
                 moveChack(move2.go(tmp2), piece, board);
               }
             }
-            move2 = move.spin(-1);
-            if (move2.isScope(tmp)) {
+            move2 = move.ccw();
+            if (move2.isScope(tmp) && board.isVacant(move2.go(tmp))) {
               Point tmp2 = move2.go(tmp);
-              if (board.getPiece(tmp2) == null && move2.isScope(tmp2)) {
+              if (move2.isScope(tmp2)) {
                 moveChack(move2.go(tmp2), piece, board);
               }
             }
           }
         }
-      }
+      
       return null;
     }
   }, //
@@ -160,38 +169,39 @@ for(int s=0; s< 8; s++){
         moveChack(move.go(nowpoint), piece, board);
       }
 
-      move = Board.castle.get(nowpoint);
-      if (move != null) {
-        switch (piece.group) {
-          case Han:
-            switch (move) {
-              case UP: // Center
-                moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
-                moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
+     Castle castle = Castle.zone(nowpoint);
+            switch (castle) {
+              case Center: // Center
+              switch(piece.group){
+                case Cho:
+                moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
+                moveChack(Move.LEFTUP.go(nowpoint), piece, board);
                 break;
+                case Han:
+                 moveChack(Move.RIGHTDOWN.go(nowpoint), piece, board);
+                moveChack(Move.LEFTDOWN.go(nowpoint), piece, board);
+              }               
+                break;
+              case Edge:
+               move = Castle.Edge.direction(nowpoint);
+              switch(move){
               case RIGHTDOWN:
                 moveChack(move.go(nowpoint), piece, board);
                 break;
               case LEFTDOWN:
                 moveChack(move.go(nowpoint), piece, board);
-              default:
-            }
-            break;
-          case Cho:
-            switch (move) {
-              case UP: // Center
-                moveChack(Move.RIGHTUP.go(nowpoint), piece, board);
-                moveChack(Move.LEFTUP.go(nowpoint), piece, board);
-                break;
+              break;
               case RIGHTUP:
                 moveChack(move.go(nowpoint), piece, board);
                 break;
               case LEFTUP:
                 moveChack(move.go(nowpoint), piece, board);
+                break;
+              default:
+              }
+              break;
               default:
             }
-        }
-      }
       return null;
     }
   };
